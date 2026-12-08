@@ -1,0 +1,64 @@
+==================================================================
+ Aether-EdgeOS 0.1.0-rc1 -- SOURCE MANIFEST
+ Generated: 2026-12-08
+==================================================================
+
+## GPL-2.0 components requiring source distribution
+
+### BusyBox 1.37.0
+  upstream : https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+  file     : source/busybox-1.37.0.tar.bz2
+  sha256   : 3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4
+  size     : 2565764 bytes
+  patches  : 14 files in source/patches/
+  config   : source/busybox.config  sha256 2df88ee0d23473d50c4636e6432aa1c075c45f77fcca58fbce314a2b5e2b6a40
+
+  patch series (all applied before building):
+    0001-networking-libiproute-use-linux-if_packet.h-instead-.patch        d4324e1972fd86e20b6b9524c8738baf51a2ad5536f95794493d21990c94cdc3
+    0002-Makefile.flags-strip-non-l-arguments-returned-by-pkg.patch        bbb362d7beefab00adfef46e7053eaf3786c476e62cd254f08af286f9cf4fe0b
+    0003-libbb-sockaddr2str-ensure-only-printable-characters-.patch        5d063d321e86c0a40cbc9875491675becb6474123c3426a994c7afb076555f3e
+    0004-nslookup-sanitize-all-printed-strings-with-printable.patch        dc494525a7120c28dbc0afa238c6cfebfd2a5ee59bb255c481bfd675bcb2a4dd
+    0005-seedrng-fix-getrandom-detection-for-non-glibc-libc.patch          8f6634f457ad26ab6f88dffe64c971a75f81251e1565085904f9b44bfd3fbc52
+    0006-menuconfig-GCC-failing-saying-ncurses-is-not-found.patch          a26b5b699d84d01d19a291b4dcc53c117a3326d3a58ec205caaf238d2ed217ff
+    0007-tc-Fix-compilation-with-Linux-v6.8-rc1.patch                      1e07632c8c7f76eb2d87bcd574dd0f785874c4d307ad0a22e822943c66cc6978
+    0008-awk.c-fix-CVE-2023-42366-bug-15874.patch                          3f221c1015776a8e9f18a2c6941dd6c2a54b0257f7136fd88e86543742de58fc
+    0009-hwclock-Check-for-SYS_settimeofday-before-calling-sy.patch        f50dae9976a0022de9f0122d724394561daad6266b39e27f1c3fe5eb4164b759
+    0010-libbb-sha-add-missing-sha-NI-guard.patch                          1191339ec410b0d9887cd9a8ec955aa87d5e1155a23155ce39d7b0e7fb3e09ec
+    0011-syslogd-fix-wrong-OPT_locallog-flag-detection.patch               f6644c4c40c48c43edd8650b95bb42d685aeb9d7487270226864ec93bf46bb27
+    0012-archival-libarchive-sanitize-filenames-on-output.patch            1be6414cf4f9e890bc0a90c5d2e8bdc4b7768fd00c252f9a28e180ee87f1fed5
+    0013-testsuite-tar-tests-fix-test-after-cve-2025-46394.patch           738615776b0dca878b170f9242bab7d07023e5cb70dfe7c19fcfed3e72dfad4b
+    0014-wget-dont-allow-control-characters-or-spaces-in-the-URL.patch     0506f13375c2425d2ff46a453616a9cb88de1a0c6878d26cd5fdc8ae9ebea51f
+
+### Linux kernel 6.18.66
+  upstream : https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.66.tar.xz
+  file     : source/linux-6.18.66.tar.xz
+  sha256   : ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9
+  size     : 155505468 bytes
+  patches  : NONE (kernel used unmodified)
+  config   : source/linux.config  sha256 57def0af54fca8662105c53d3b998cc0fd19cbe46273889415069a9873eb24f2
+
+## Binary correspondence
+
+  The binaries in images/ were produced from exactly these archives with
+  exactly these configurations. Verification method and result:
+    docs/aeos-005/AEOS-005-BATCH2-gpl-source-verification.md
+
+## Other components (source available upstream; not GPL-obligated here)
+
+  glibc 2.42         LGPL-2.1-or-later   Buildroot 2026.02.3
+  libstdc++/libgcc   GPL-3.0+ w/ runtime exception   GCC 14.3.0
+  ROS 2 Lyrical      Apache-2.0 / BSD    per-package commit in the SPDX SBOM
+  Fast DDS 3.6.3     Apache-2.0          https://github.com/eProsima/Fast-DDS
+  Fast CDR 2.3.8     Apache-2.0          https://github.com/eProsima/Fast-CDR
+  foonathan_memory   Zlib                https://github.com/eProsima/memory
+  console_bridge     BSD-3-Clause        https://github.com/ros/console_bridge
+  tinyxml2 11.0.0    Zlib                https://github.com/leethomason/tinyxml2
+  libyaml 0.2.5      MIT                 https://github.com/yaml/libyaml
+
+## Toolchain
+
+  Buildroot 2026.02.3
+  GCC 14.3.0 (aarch64-buildroot-linux-gnu)
+  Binutils 2.44
+  glibc 2.42
+  Rust 1.100.1 (aether-core, host build)

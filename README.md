@@ -1,126 +1,200 @@
 # Aether-EdgeOS
 
-> AArch64 边缘计算 / 机器人专用操作系统
-> **最新阶段：AEOS-002（Secure Foundation + Aether System Core + TUI）— 判定 PASS_WITH_RESERVATIONS**
+> An AArch64 operating system for edge computing and robotics.
+> Small, fast to respond, and modular by design.
+
+**Version:** `0.1.0` (Release Candidate 2 frozen; publication pending)
+**Licence:** Apache-2.0
+**Copyright:** [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+
+[中文说明](README.zh-CN.md)
 
 ---
 
-## 概览
+## ⚠️ Verification status — read this first
 
-| 项 | 值 |
-|---|---|
-| 架构 | AArch64（ARMv8-A，Cortex-A53） |
-| 平台 | QEMU `virt`，**TCG 软件模拟**（不使用硬件虚拟化） |
-| 构建系统 | Buildroot **2026.02.3** + BR2_EXTERNAL |
-| 内核 | Linux LTS **6.18.66** |
-| 根文件系统 | BusyBox 1.37.0 + glibc 2.42，ext4 128 MiB |
-| 系统核心 | Rust 1.100.1：`aetherd`（守护进程）+ `aether-tui`（终端界面） |
-| 安全 | 串口需认证（`/etc/securetty` 仅 `ttyAMA0`）；telnetd 已移除；无明文凭据入镜像 |
-| 验收 | 安全 6/6 · 回归 6/6 · 集成 13/13 · 性能 7/7 · 单测 96 |
+> **This version has only been verified under QEMU ARM64 TCG software
+> emulation. Physical ARM64 hardware acceptance has NOT been completed. It does
+> not represent that real SoC networking, storage, interrupt handling or
+> hardware compatibility has been verified.**
+
+Every test result referenced in these documents comes from a QEMU `virt` machine
+running TCG (software CPU emulation). Performance figures from QEMU are not
+representative of real hardware. See [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md).
 
 ---
 
-## 快速开始
+## What it is
 
-### 1. 构建
+Aether-EdgeOS is a minimal AArch64 Linux system built with Buildroot. It provides
+its own system daemon (**Aether Core**) and terminal UI, and boots in a few
+seconds on constrained hardware targets.
+
+It ships in **two editions** that differ only in whether the ROS 2 runtime is
+present.
+
+### Edge Edition
+
+The smallest useful system. Boots straight into Aether Core with no robotics
+stack at all.
+
+Contains: `aetherd` (Aether Core daemon), `aether-tui`, BusyBox 1.37.0,
+glibc 2.42, ncurses, e2fsprogs, util-linux, Linux 6.18.66.
+
+**Does not contain** ROS 2, DDS libraries, or anything from the robotics stack.
+This is verified in the release gate, not merely stated.
+
+### Robotics Edition
+
+Edge Edition plus a complete ROS 2 runtime.
+
+Adds: ROS 2 **Lyrical Luth** (51 packages), **Fast DDS 3.6.3**,
+**Fast CDR 2.3.8**, `rmw_fastrtps_cpp`, and a non-root ROS runtime with
+enforced resource limits.
+
+ROS nodes run as an unprivileged account (`ros`, uid 1000), inside a cgroup v2
+subtree with CPU, memory and process-count limits.
+
+---
+
+## Virtual-First positioning
+
+Aether-EdgeOS is developed **virtual-first**: the QEMU `virt` machine is the
+reference platform, and every release is validated there before any hardware
+claim is made.
+
+Why this matters:
+
+1. **Reproducibility.** A QEMU target is identical for everyone. Two developers
+   building the same commit get the same boot behaviour, so a failure can be
+   reproduced exactly.
+2. **Determinism.** Bugs are separated from board-specific quirks. If something
+   fails on `virt`, it is an OS bug, not a driver bug.
+3. **CI-friendly.** The whole test matrix runs headless in a container.
+4. **Honest boundaries.** Because the reference platform is virtual, the project
+   states plainly what virtual validation does and does not prove — rather than
+   implying hardware support it has not earned.
+
+**What virtual-first does NOT claim:** that the software runs on any particular
+board. Bringing up a physical SoC still requires driver work, performance
+measurement, thermal characterisation and long-duration testing.
+
+---
+
+## Quick start
+
+You need QEMU with AArch64 support and a released image.
 
 ```bash
-# 需要 WSL2 + 宿主机 Rust 工具链（cargo，含 aarch64-unknown-linux-gnu target）
-wsl -d Ubuntu-20.04 -u root -- bash /mnt/e/OS/aether-edgeOS/scripts/build.sh --reconfigure
-wsl -d Ubuntu-20.04 -u root -- bash /mnt/e/OS/aether-edgeOS/scripts/sync-artifacts.sh
+# 1. verify the images before you boot them
+cd release/0.1.0-rc2
+sha256sum -c SHA256SUMS
+
+# 2. boot the Edge edition
+qemu-system-aarch64 \
+  -M virt -cpu cortex-a53 -accel tcg,thread=multi \
+  -smp 2 -m 1024M \
+  -kernel images/edge/Image \
+  -append "root=/dev/vda rootwait rw console=ttyAMA0,115200 earlycon=pl011,0x9000000" \
+  -drive file=images/edge/rootfs.ext2,if=none,format=raw,id=hd0 \
+  -device virtio-blk-device,drive=hd0 \
+  -nographic
 ```
 
-首次构建会自动生成随机 root 口令，存放于 `.credentials/root-password.txt`（权限 0600）。
-**该文件是凭据的唯一存放位置，不属于交付文档。**
+Log in as `root`. Exit QEMU with `Ctrl-A` then `X`.
 
-### 2. 启动虚拟机
+For the Robotics edition use `images/robotics/Image` and
+`images/robotics/rootfs.ext2`, and allow more memory (`-m 2048M` recommended for
+the ROS 2 stack).
 
-```bash
-wsl -d Ubuntu-20.04 -u root -- bash /mnt/e/OS/aether-edgeOS/scripts/run-qemu.sh
-```
+**Copy the rootfs before booting** if you want to keep a pristine image — QEMU
+writes to the disk.
 
-登录：用户名 `root`，口令取自 `.credentials/root-password.txt`。
-登录后运行 `aether` 打开 TUI。
-
-### 3. 运行验收套件
-
-```bash
-for t in security regression integration performance; do
-  wsl -d Ubuntu-20.04 -u root -- bash -c \
-    "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; \
-     python3 /mnt/e/OS/aether-edgeOS/scripts/test-$t.py"
-done
-```
-
-结果写入 `logs/aeos-002/`。
+Full instructions: [INSTALL.md](INSTALL.md).
 
 ---
 
-## TUI
+## Documentation
 
-启动：登录后执行 `aether`（或 `aether-tui`）。
-
-| 键 | 功能 |
+| Document | Contents |
 |---|---|
-| `Tab` / `←` `→` | 切换页面 |
-| `1`–`8` | 直接跳转页面 |
-| `↑` `↓` | 移动选择 |
-| `Enter` | 重启选中服务（Services 页） |
-| `s` / `x` | 启动 / 停止选中服务 |
-| `r` | 刷新当前页 |
-| `q` / `Esc` / `Ctrl-C` | 退出 |
-
-页面：Dashboard · Devices · Processes · Services · Network · Storage · Settings · Robotics
-
-非交互模式：`aether-tui --dump-pages`（渲染全部页面到 stdout）、`aether-tui --bench N`（性能测量）。
+| [INSTALL.md](INSTALL.md) | Boot the images, verify checksums, troubleshoot |
+| [BUILDING.md](BUILDING.md) | Reproducible build from source |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System design, editions, IPC and isolation model |
+| [RELEASE-NOTES.md](RELEASE-NOTES.md) | What is in this release, and what changed |
+| [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md) | **Everything not yet proven** |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [SECURITY.md](SECURITY.md) | Reporting vulnerabilities |
 
 ---
 
-## 目录结构
+## Release contents
+
+Each release package contains:
 
 ```
-aether-edgeOS/
-├── aether-core/          Rust workspace（9 crates + vendored 依赖）
-├── external/             BR2_EXTERNAL：配置、板级文件、Rust 包、rootfs overlay
-├── linux/buildroot/      Buildroot 2026.02.3 源码
-├── output/images/        产物：Image / rootfs.ext2 / rootfs.tar
-├── scripts/              构建、同步、启动、4 个验收套件、凭据管理
-├── logs/                 构建日志与全部验收证据
-├── backup/aeos-001-baseline/  AEOS-001 完整基线备份
-├── docs/                 各阶段报告
-│   └── aeos-002/         AEOS-002 全部交付文档
-└── .credentials/         root 口令（0600，非交付物）
+images/edge/            Image, rootfs.ext2, rootfs.tar
+images/robotics/        Image, rootfs.ext2, rootfs.tar
+licenses/               per-edition third-party licence texts
+sbom/                   SPDX 2.3 SBOM, one per edition
+source/                 BusyBox + Linux source, patch series, build configs
+LICENSE                 Apache-2.0
+NOTICE                  third-party attribution
+LICENSE-COMPLIANCE      how each licence obligation is met
+SOURCE-OFFER            GPL-2.0 written offer of source
+SOURCE-MANIFEST         source archive and patch checksums
+BUILD-MANIFEST          toolchain and configuration hashes
+RELEASE-MANIFEST        **frozen** list of images with SHA256
+SHA256SUMS              checksums for every file above
 ```
 
 ---
 
-## 文档
+## Source code and GPL compliance
 
-| 文档 | 内容 |
+BusyBox and the Linux kernel ship under GPL-2.0, so their complete
+corresponding source ships with the release.
+
+| Item | Location |
 |---|---|
-| [AEOS-002 最终报告](docs/aeos-002/AEOS-002-final-report.md) | 判定、FACT/ASSUMPTION/UNVERIFIED、限制与路线 |
-| [安全修复报告](docs/aeos-002/A-security-fix-report.md) | AEOS-002-A |
-| [根因分析](docs/aeos-002/A-root-cause-analysis.md) | 登录失败真实原因 |
-| [Rust Workspace](docs/aeos-002/B-rust-workspace.md) | AEOS-002-B |
-| [实现报告](docs/aeos-002/C-D-E-implementation-report.md) | Device/Monitor/Runtime/IPC/TUI |
-| [性能基线](docs/aeos-002/F-performance-baseline.md) | 实测数据与口径 |
-| [体积对比](docs/aeos-002/size-comparison.md) | AEOS-001 vs AEOS-002 |
-| [文件变更清单](docs/aeos-002/file-manifest.md) | 新增/修改/备份 |
-| AEOS-001 文档 | `docs/01..05` |
+| BusyBox 1.37.0 source | `source/busybox-1.37.0.tar.bz2` |
+| 14 Buildroot patches applied to BusyBox | `source/patches/` |
+| Linux 6.18.66 source | `source/linux-6.18.66.tar.xz` |
+| Build configurations | `source/busybox.config`, `source/linux.config` |
+| Checksums and rebuild steps | `SOURCE-MANIFEST.txt`, `SOURCE-OFFER.txt` |
+
+The Linux kernel is used unmodified — no project patches are applied.
+
+The shipped source was verified to reproduce the compiled tree exactly by
+rebuilding it and comparing 771 files byte-for-byte (0 differences). That
+verification is recorded in the release documentation.
 
 ---
 
-## 已知限制
+## Licence
 
-1. 全部验证在 **QEMU TCG 模拟**环境完成，非真实 ARM64 硬件。
-2. SSH 未启用；Robotics 为占位页；仅有 root 账户。
-3. 详细限制（L1–L10）见最终报告 §5。
+Aether-EdgeOS is licensed under the **Apache License, Version 2.0**. See
+[LICENSE](LICENSE) for the unmodified licence text.
+
+Third-party attribution is in [NOTICE](NOTICE). Per-component licence texts ship
+inside each image under `/usr/share/licenses/aether-edgeos/` and are mirrored in
+the release package.
+
+**Copyright holder:** an individual, name pending confirmation.
+`Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]`
 
 ---
 
-## 安全说明
+## Project status
 
-- 镜像内**不含任何明文凭据**；`/etc/shadow` 仅存 `$5$` hash。
-- 构建日志实时脱敏，构建结束二次校验。
-- telnetd 已从镜像中移除；SSH 未安装。
-- 变更类 IPC 请求由 `aetherd` 通过 `SO_PEERCRED` 校验 uid，非 root 拒绝。
+| | |
+|---|---|
+| Version | `0.1.0-rc2` frozen |
+| Maturity | Release candidate; not production-ready |
+| Hardware validation | **Not done** — QEMU TCG only |
+| Test matrix (Robotics) | 48 checks + 3 re-tests |
+| Test matrix (Edge) | 25 checks |
+| Known limitations | 8 open, documented in KNOWN-LIMITATIONS.md |
+
+This is an early release candidate. It is published so the work can be reviewed
+and reproduced, not as a production drop-in.

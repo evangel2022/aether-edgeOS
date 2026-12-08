@@ -227,7 +227,7 @@ task brief.
 
 ## 8. Copyright holder — unconfirmed
 
-Release documents carry `Copyright 2026 The Aether-EdgeOS Project`.
+Release documents carry `Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]`.
 
 **No authoritative evidence establishes the legal identity of the copyright
 holder.** No registration, assignment or entity document exists in the

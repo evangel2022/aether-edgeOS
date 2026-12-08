@@ -16,9 +16,17 @@ members = [
 version = "0.2.0"
 edition = "2021"
 rust-version = "1.75"
-license = "GPL-2.0-only"
-authors = ["Aether-EdgeOS"]
-repository = "https://aether.invalid/edgeos"
+# AEOS-007: the project is licensed under Apache-2.0 (see /LICENSE). This
+# field previously said GPL-2.0-only, contradicting LICENSE and every
+# release artefact. Corrected so the source tree and the licence agree.
+license = "Apache-2.0"
+# AEOS-007: the copyright holder is an individual whose name is not yet
+# confirmed. Do not infer it from account names or e-mail addresses.
+# See docs/aeos-007/COPYRIGHT-ATTRIBUTION-REPORT.md.
+authors = ["[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]"]
+# AEOS-007: aether.invalid is an RFC 2606 reserved TLD and was a placeholder.
+# Point at the real, currently Private repository.
+repository = "https://github.com/evangel2022/aether-edgeOS"
 
 [workspace.dependencies]
 aether-common  = { path = "crates/aether-common" }

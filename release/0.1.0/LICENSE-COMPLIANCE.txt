@@ -1,0 +1,70 @@
+==================================================================
+ Aether-EdgeOS 0.1.0-rc1 -- LICENSE COMPLIANCE STATEMENT
+ Generated: 2026-12-08
+==================================================================
+
+## 1. Project licence
+
+  Aether-EdgeOS is licensed under the Apache License, Version 2.0.
+  Full text: LICENSE (this directory).
+
+## 2. Components distributed in each image
+
+  --- Edge Edition ---
+      glibc 2.42                 LGPL-2.1-or-later
+      libstdc++ / libgcc         GPL-3.0-or-later WITH GCC-exception-3.1
+      ncurses 6.6                MIT-style
+      e2fsprogs 1.47.3           GPL-2.0 / LGPL-2.1
+      util-linux 2.41.4          GPL-2.0+ / BSD-3-Clause
+      BusyBox 1.37.0             GPL-2.0-only
+      Linux 6.18.66              GPL-2.0-only
+      Aether-EdgeOS (aetherd/TUI) Apache-2.0
+      No ROS 2 runtime, no ROS 2 packages.
+
+  --- Robotics Edition ---
+      Everything in Edge, plus:
+      51 ROS 2 packages          47 Apache-2.0, 4 BSD-family
+      Fast DDS 3.6.3             Apache-2.0
+      Fast CDR 2.3.8             Apache-2.0
+      foonathan_memory 1.4.1     Zlib
+      console_bridge 1.0.1       BSD-3-Clause
+      tinyxml2 11.0.0            Zlib
+      libyaml 0.2.5              MIT
+
+## 3. Obligation status
+
+  Apache-2.0 s4(a)  provide licence copy
+      -> FULFILLED. LICENSE is in this directory; every component's own
+         licence text ships inside the image under
+         /usr/share/licenses/aether-edgeOS/ and is also mirrored per
+         edition in licenses/ of this release.
+
+  Apache-2.0 s4(d)  include NOTICE if present
+      -> FULFILLED. NOTICE is in this directory; no upstream component in
+         this image ships a separate NOTICE file (checked per package).
+
+  BSD / MIT / Zlib  retain copyright and licence text
+      -> FULFILLED, same per-component tree.
+
+  GPL-2.0 s3        accompany binaries with complete corresponding source
+      -> FULFILLED. See SOURCE-OFFER.txt and SOURCE-MANIFEST.txt.
+         BusyBox and Linux source archives are in source/, together with
+         the exact BusyBox patch series that was applied and the build
+         configurations. Equivalence between that source and the shipped
+         binaries was verified by rebuild-and-compare.
+
+  LGPL-2.1          allow relinking; provide library source
+      -> FULFILLED for distribution purposes: glibc is dynamically
+         linked (so relinking remains possible) and its source is
+         obtainable per the written offer.
+
+## 4. Items explicitly NOT carried into this release
+
+  Cyclone DDS is NOT shipped. Its licence status remains TO_VERIFY and
+  is recorded as such in both SPDX SBOMs.
+
+## 5. Scope of this statement
+
+  This document records a technical compliance determination made by
+  the Aether-EdgeOS project. It is not legal advice and does not
+  constitute a warranty of legal fitness for any particular use.

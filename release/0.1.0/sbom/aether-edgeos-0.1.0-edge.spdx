@@ -1,0 +1,129 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: Aether-EdgeOS-0.1.0-Edge
+DocumentNamespace: https://github.com/evangel2022/aether-edgeOS/spdx/0.1.0/Edge
+Creator: Tool: aether-edgeos-release-sbom/2.0
+Created: 2026-12-08T13:52:38Z
+DocumentComment: Generated from the actual Edge image rootfs.tar (AEOS-006).
+DocumentComment: This image contains NO ROS 2 runtime and NO DDS libraries.
+
+PackageName: Aether-EdgeOS
+SPDXID: SPDXRef-Package-AetherEdgeOS
+PackageVersion: 0.1.0
+PackageSupplier: Person: [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageComment: Edition=Edge
+
+##### System components present in this image #####
+
+PackageName: aether-core
+SPDXID: SPDXRef-Package-aether-core
+PackageVersion: 0.1.0
+PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: aetherd daemon and aether-tui
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-aether-core
+
+PackageName: busybox
+SPDXID: SPDXRef-Package-busybox
+PackageVersion: 1.37.0
+PackageDownloadLocation: https://busybox.net/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: userland; full source in source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-busybox
+
+PackageName: linux
+SPDXID: SPDXRef-Package-linux
+PackageVersion: 6.18.66
+PackageDownloadLocation: https://kernel.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: kernel; full source in source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-linux
+
+PackageName: glibc
+SPDXID: SPDXRef-Package-glibc
+PackageVersion: 2.42
+PackageDownloadLocation: https://www.gnu.org/software/libc/
+FilesAnalyzed: false
+PackageLicenseConcluded: LGPL-2.1-or-later
+PackageLicenseDeclared: LGPL-2.1-or-later
+PackageCopyrightText: NOASSERTION
+PackageComment: C library
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-glibc
+
+PackageName: libstdc++
+SPDXID: SPDXRef-Package-libstdc++
+PackageVersion: 14.3.0
+PackageDownloadLocation: https://gcc.gnu.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageLicenseDeclared: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageCopyrightText: NOASSERTION
+PackageComment: C++ runtime
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libstdc++
+
+PackageName: ncurses
+SPDXID: SPDXRef-Package-ncurses
+PackageVersion: 6.6
+PackageDownloadLocation: https://invisible-island.net/ncurses/
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: NOASSERTION
+PackageComment: TUI terminal handling
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-ncurses
+
+PackageName: e2fsprogs
+SPDXID: SPDXRef-Package-e2fsprogs
+PackageVersion: 1.47.3
+PackageDownloadLocation: https://e2fsprogs.sourceforge.net/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only AND LGPL-2.1-or-later
+PackageLicenseDeclared: GPL-2.0-only AND LGPL-2.1-or-later
+PackageCopyrightText: NOASSERTION
+PackageComment: e2fsck/resize2fs
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-e2fsprogs
+
+PackageName: util-linux
+SPDXID: SPDXRef-Package-util-linux
+PackageVersion: 2.41.4
+PackageDownloadLocation: https://www.kernel.org/pub/linux/utils/util-linux/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-or-later AND BSD-3-Clause
+PackageLicenseDeclared: GPL-2.0-or-later AND BSD-3-Clause
+PackageCopyrightText: NOASSERTION
+PackageComment: blkid, blockdev etc.
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-util-linux
+
+##### Explicitly NOT shipped #####
+PackageName: cyclonedds
+SPDXID: SPDXRef-Package-cyclonedds
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageComment: NOT SHIPPED in this release. License remains TO_VERIFY.
+
+PackageName: fastdds
+SPDXID: SPDXRef-Package-fastdds
+PackageDownloadLocation: https://github.com/eProsima/Fast-DDS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: NOT SHIPPED in the Edge edition (removed in AEOS-006). Shipped only in Robotics.

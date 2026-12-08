@@ -1,69 +1,122 @@
 Aether-EdgeOS
-Copyright 2026 The Aether-EdgeOS Project
+Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
 
-This product includes software developed by third parties. The full list of
-components, their licenses, and the location of each license text inside the
-image is given in the file THIRD-PARTY-NOTICES.txt that ships with each image
-under /usr/share/licenses/aether-edgeos/.
+--------------------------------------------------------------------------------
+NOTE ON THIS FILE
+--------------------------------------------------------------------------------
 
-================================================================================
-NOTICE
-================================================================================
+The copyright holder is an individual. The name is pending confirmation by the
+project owner and appears above as a placeholder. It must be replaced before any
+public release. The name is deliberately NOT inferred from any account name,
+e-mail address, or repository handle.
 
-Aether-EdgeOS is licensed under the Apache License, Version 2.0 (see LICENSE).
+See docs/aeos-007/COPYRIGHT-ATTRIBUTION-REPORT.md for the full list of files
+carrying this placeholder.
 
-The Edge and Robotics images additionally contain the following components.
-The NOTICE below records them for informational purposes; it does not modify
-any component's own license.
+--------------------------------------------------------------------------------
+PROJECT LICENCE
+--------------------------------------------------------------------------------
 
-  ROS 2 (Lyrical Luth), which is developed by Open Robotics and the ROS 2
-  community, and is licensed under the Apache License, Version 2.0. Certain
-  ROS 2 packages carry a BSD license instead; those are listed individually in
-  the per-package license tree shipped in the image.
+Aether-EdgeOS is licensed under the Apache License, Version 2.0.
+The full text is in the file LICENSE, which is the unmodified Apache-2.0 text.
 
-  eProsima Fast DDS and Fast CDR, Copyright eProsima, licensed under the
-  Apache License, Version 2.0.
+--------------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
 
-  foonathan_memory (eProsima fork), Copyright 2015-2023 Jonathan Muller and
-  foonathan/memory contributors, licensed under the zlib license.
+Aether-EdgeOS ships in two editions with different contents.
 
-  console_bridge, Copyright the Open Source Robotics Foundation, licensed under
-  the BSD 3-Clause license.
+EDGE EDITION contains:
 
-  tinyxml2, Copyright Lee Thomason, licensed under the zlib license.
+  Aether Core (aetherd, aether-tui)
+      Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+      Apache License 2.0
 
-  libyaml, Copyright Kirill Simonov, licensed under the MIT license.
+  BusyBox 1.37.0
+      Copyright Erik Andersen and others
+      GNU General Public License v2.0 only (GPL-2.0-only)
+      Source: see SOURCE-OFFER.txt
 
-  asio, Copyright Christopher M. Kohlhoff, licensed under the Boost Software
-  License 1.0. (Build-time only; not distributed in the image.)
+  Linux kernel 6.18.66
+      Copyright Linus Torvalds and contributors
+      GNU General Public License v2.0 only (GPL-2.0-only)
+      Source: see SOURCE-OFFER.txt
 
-  BusyBox, Copyright Erik Andersen and others, licensed under GPL-2.0.
-  Linux kernel, Copyright Linus Torvalds and contributors, licensed under
-  GPL-2.0.
+  glibc 2.42
+      Copyright Free Software Foundation, Inc. and contributors
+      GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later)
 
-  glibc, licensed under LGPL-2.1-or-later. libstdc++ and libgcc are licensed
-  under GPL-3.0-or-later WITH the GCC Runtime Library Exception 3.1.
+  libstdc++ and libgcc 14.3.0
+      Copyright Free Software Foundation, Inc.
+      GPL-3.0-or-later WITH the GCC Runtime Library Exception 3.1
 
-================================================================================
+  ncurses 6.6
+      Copyright Free Software Foundation, Inc. and contributors
+      MIT-style licence (ncurses licence)
+
+  e2fsprogs 1.47.3
+      Copyright Theodore Ts'o and contributors
+      GPL-2.0-only and LGPL-2.1-or-later
+
+  util-linux 2.41.4
+      Copyright util-linux contributors
+      GPL-2.0-or-later and BSD-3-Clause
+
+ROBOTICS EDITION contains everything in Edge, plus:
+
+  ROS 2 (Lyrical Luth) — 51 packages
+      Copyright Open Robotics and the ROS 2 contributors
+      Apache License 2.0 (some packages BSD-3-Clause, listed per package in the
+      licence tree shipped with the image)
+
+  eProsima Fast DDS 3.6.3
+      Copyright eProsima
+      Apache License 2.0
+
+  eProsima Fast CDR 2.3.8
+      Copyright eProsima
+      Apache License 2.0
+
+  foonathan_memory (eProsima fork) vendor-1.4.1
+      Copyright 2015-2023 Jonathan Muller and foonathan/memory contributors
+      zlib licence
+
+  console_bridge 1.0.1
+      Copyright the Open Source Robotics Foundation
+      BSD 3-Clause licence
+
+  tinyxml2 11.0.0
+      Copyright Lee Thomason
+      zlib licence
+
+  libyaml 0.2.5
+      Copyright Kirill Simonov
+      MIT licence
+
+The complete licence text of every component above ships inside each image under
+/usr/share/licenses/aether-edgeos/, and is mirrored per edition in the release
+package under licenses/.
+
+--------------------------------------------------------------------------------
 SOURCE AVAILABILITY
-================================================================================
+--------------------------------------------------------------------------------
 
-BusyBox and the Linux kernel are distributed under the GNU General Public
-License version 2. Recipients of the binaries are entitled to the complete
-corresponding source code.
+BusyBox and the Linux kernel are distributed under GPL-2.0. Recipients are
+entitled to the complete corresponding source code.
 
-The exact source archives used for this release are listed, with SHA256
-checksums, in SOURCE-MANIFEST.txt, which accompanies this release together
-with SOURCE-OFFER.txt. The build configuration required to reproduce the
-binaries (Buildroot external tree, defconfigs, kernel configuration, BusyBox
-configuration, package definitions and build scripts) is part of this source
-repository.
+That source ships with this release: SOURCE-OFFER.txt, SOURCE-MANIFEST.txt and
+the source/ directory contain the unmodified upstream archives, the exact
+Buildroot patch series applied to BusyBox, the build configurations, and SHA256
+checksums for all of them.
 
-================================================================================
+--------------------------------------------------------------------------------
 TRADEMARKS
-================================================================================
+--------------------------------------------------------------------------------
 
 "ROS" and "ROS 2" are trademarks of Open Robotics. "eProsima", "Fast DDS" and
-"Fast CDR" are trademarks of eProsima. All other trademarks are the property
-of their respective owners. This release is not endorsed by, and is not
-affiliated with, those organisations.
+"Fast CDR" are trademarks of eProsima. All other trademarks are the property of
+their respective owners.
+
+This project is not endorsed by, sponsored by, or affiliated with Open Robotics,
+eProsima, the Free Software Foundation, Linus Torvalds, or any other copyright
+holder of the third-party components listed above.
