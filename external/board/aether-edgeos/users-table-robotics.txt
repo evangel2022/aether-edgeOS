@@ -1,0 +1,18 @@
+# Aether-EdgeOS Robotics Edition -- additional users (AEOS-004)
+#
+# mkusers syntax:
+#   username uid group gid password home shell groups comment
+#
+# The ROS 2 runtime runs as an UNPRIVILEGED account. Notes:
+#
+#  * uid=1000 / gid=1000 are pinned (not -1) because aether-ipc hardcodes
+#    ROS_RUNTIME_GID = 1000 and authorizes on the peer's PRIMARY gid.
+#    Both ids were verified unused in the Edge/Robotics image.
+#  * password '*'  -> account locked. No password exists, so nothing to leak
+#    and no plaintext credential can appear anywhere.
+#  * shell /bin/false -> not a login account.
+#  * groups '-'    -> NO supplementary groups. In particular NOT in
+#    'root'/'disk'/'video'/'dialout'/'netdev', so ROS gets no device or
+#    system-management access.
+#
+ros 1000 ros 1000 * /var/lib/ros /bin/false - "ROS 2 runtime (unprivileged)"

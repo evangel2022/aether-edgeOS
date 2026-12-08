@@ -1,0 +1,81 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: Aether-EdgeOS-0.1.0-Edge
+DocumentNamespace: https://aether.invalid/spdx/Aether-EdgeOS-0.1.0-edge
+Creator: Tool: aether-edgeos-spdx-gen
+Created: 2026-12-07T16:32:31Z
+DocumentComment: Edge Edition contains NO ROS 2 runtime.
+
+PackageName: Aether-EdgeOS
+SPDXID: SPDXRef-Package-AetherEdgeOS
+PackageVersion: 0.1.0
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+
+PackageName: busybox
+SPDXID: SPDXRef-Package-busybox
+PackageVersion: 1.37.0
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+
+PackageName: linux
+SPDXID: SPDXRef-Package-linux
+PackageVersion: 6.18.66
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+
+PackageName: glibc
+SPDXID: SPDXRef-Package-glibc
+PackageVersion: 2.42
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: LGPL-2.1-or-later
+PackageLicenseDeclared: LGPL-2.1-or-later
+PackageCopyrightText: NOASSERTION
+
+PackageName: libstdc++
+SPDXID: SPDXRef-Package-libstdc++
+PackageVersion: 14.3.0
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageLicenseDeclared: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageCopyrightText: NOASSERTION
+
+PackageName: ncurses
+SPDXID: SPDXRef-Package-ncurses
+PackageVersion: 6.6
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: NOASSERTION
+
+PackageName: e2fsprogs
+SPDXID: SPDXRef-Package-e2fsprogs
+PackageVersion: 1.47.3
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-or-later
+PackageLicenseDeclared: GPL-2.0-or-later
+PackageCopyrightText: NOASSERTION
+
+PackageName: util-linux
+SPDXID: SPDXRef-Package-util-linux
+PackageVersion: 2.41.4
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-or-later
+PackageLicenseDeclared: GPL-2.0-or-later
+PackageCopyrightText: NOASSERTION
+

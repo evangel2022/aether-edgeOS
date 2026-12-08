@@ -1,0 +1,21 @@
+[package]
+name = "aetherd"
+description = "Aether-EdgeOS system daemon: IPC server, device/monitor/runtime backends"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aetherd"
+path = "src/main.rs"
+
+[dependencies]
+aether-common  = { workspace = true }
+aether-config  = { workspace = true }
+aether-logging = { workspace = true }
+aether-ipc     = { workspace = true }
+aether-device  = { workspace = true }
+aether-monitor = { workspace = true }
+aether-runtime = { workspace = true }
+libc           = { workspace = true }

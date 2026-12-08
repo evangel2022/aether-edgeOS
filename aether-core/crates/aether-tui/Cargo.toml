@@ -1,0 +1,19 @@
+[package]
+name = "aether-tui"
+description = "Aether-EdgeOS terminal user interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aether-tui"
+path = "src/main.rs"
+
+[dependencies]
+aether-common  = { workspace = true }
+aether-config  = { workspace = true }
+aether-ipc     = { workspace = true }
+aether-logging = { workspace = true }
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+crossterm = { version = "0.28", default-features = false, features = ["events"] }

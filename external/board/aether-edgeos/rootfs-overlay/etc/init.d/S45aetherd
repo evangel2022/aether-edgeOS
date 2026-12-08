@@ -1,0 +1,57 @@
+#!/bin/sh
+################################################################################
+# Aether-EdgeOS - start the Aether core daemon (aetherd)
+#
+# aetherd owns the IPC socket, samples the system monitor and supervises
+# services. If it fails to start, the system remains usable (shell, networking,
+# BusyBox services) - the daemon is not required for basic operation.
+################################################################################
+
+DAEMON=/usr/sbin/aetherd
+PIDFILE=/var/run/aetherd.pid
+RUNDIR=/run/aether
+
+start() {
+    printf "Starting aetherd: "
+    if [ ! -x "$DAEMON" ]; then
+        echo "not installed"
+        return 1
+    fi
+    mkdir -p "$RUNDIR"
+    # AEOS-004: group-own the runtime dir by the unprivileged ROS account so it
+    # can reach the read-only IPC surface. Mode stays 0770 -- the directory is
+    # NOT world-accessible, and the privileged methods are still root-only.
+    if grep -q '^ros:' /etc/passwd 2>/dev/null; then
+        chown root:ros "$RUNDIR"
+        chmod 770 "$RUNDIR"
+    else
+        chmod 770 "$RUNDIR"
+    fi
+    start-stop-daemon -S -q -b -m -p "$PIDFILE" \
+        -x "$DAEMON" -c root:root -- --foreground
+    if [ $? = 0 ]; then echo "OK"; else echo "FAIL"; fi
+}
+
+stop() {
+    printf "Stopping aetherd: "
+    start-stop-daemon -K -q -p "$PIDFILE" -x "$DAEMON" -R TERM/3/KILL/2
+    if [ $? = 0 ]; then echo "OK"; else echo "FAIL"; fi
+}
+
+case "$1" in
+    start)   start ;;
+    stop)    stop ;;
+    restart) stop; sleep 1; start ;;
+    status)
+        if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+            echo "aetherd running (pid $(cat "$PIDFILE"))"
+        else
+            echo "aetherd stopped"
+        fi
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+        ;;
+esac
+exit $?

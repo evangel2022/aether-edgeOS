@@ -1,0 +1,13 @@
+config BR2_PACKAGE_FASTCDR
+	bool "fastcdr"
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  CDR serialization library used by Fast DDS (eProsima Fast CDR).
+
+	  Version 2.3.8 is the exact version required by Fast DDS 3.6.3,
+	  which calls eprosima_find_package(fastcdr 2 REQUIRED).
+
+	  https://github.com/eProsima/Fast-CDR
+
+comment "fastcdr needs a toolchain w/ C++"
+	depends on !BR2_INSTALL_LIBSTDCPP

@@ -1,0 +1,706 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: Aether-EdgeOS-0.1.0-rc1-Robotics
+DocumentNamespace: https://github.com/evangel2022/aether-edgeOS/spdx/0.1.0-rc1/Robotics
+Creator: Tool: aether-edgeos-release-sbom/1.0
+Created: 2026-12-08T06:12:48Z
+DocumentComment: Generated from the actual Robotics image.
+
+PackageName: Aether-EdgeOS
+SPDXID: SPDXRef-Package-AetherEdgeOS
+PackageVersion: 0.1.0-rc1
+PackageSupplier: Organization: Aether-EdgeOS Project
+PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: Copyright 2026 The Aether-EdgeOS Project
+PackageComment: Edition=Robotics
+
+##### ROS 2 packages present in the image #####
+
+PackageName: action_msgs
+SPDXID: SPDXRef-Package-action-msgs-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-action-msgs-
+
+PackageName: ament_index_cpp
+SPDXID: SPDXRef-Package-ament-index-cpp-
+PackageVersion: 1.13.3
+PackageDownloadLocation: https://github.com/ament/ament_index.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit fec7e400bb2a50f32e1683482bf93da0b480839d
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-ament-index-cpp-
+
+PackageName: ament_index_python
+SPDXID: SPDXRef-Package-ament-index-python-
+PackageVersion: 1.13.3
+PackageDownloadLocation: https://github.com/ament/ament_index.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit fec7e400bb2a50f32e1683482bf93da0b480839d
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-ament-index-python-
+
+PackageName: builtin_interfaces
+SPDXID: SPDXRef-Package-builtin-interfaces-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-builtin-interfaces-
+
+PackageName: class_loader
+SPDXID: SPDXRef-Package-class-loader-
+PackageVersion: 2.9.4
+PackageDownloadLocation: https://github.com/ros/class_loader.git
+FilesAnalyzed: false
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: BSD-3-Clause
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 17942b2f1fc283aded709786b176ef694dbf2778
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-class-loader-
+
+PackageName: console_bridge_vendor
+SPDXID: SPDXRef-Package-console-bridge-vendor-
+PackageVersion: 1.9.1
+PackageDownloadLocation: https://github.com/ros2/console_bridge_vendor.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 1a1650a2cdc1e386d496aff42bb3aca537075763
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-console-bridge-vendor-
+
+PackageName: libstatistics_collector
+SPDXID: SPDXRef-Package-libstatistics-collector-
+PackageVersion: 2.1.2
+PackageDownloadLocation: https://github.com/ros-tooling/libstatistics_collector.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 7ce1d52494c52ba20fc38ad4f72d006d40346135
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libstatistics-collector-
+
+PackageName: libyaml_vendor
+SPDXID: SPDXRef-Package-libyaml-vendor-
+PackageVersion: 1.8.1
+PackageDownloadLocation: https://github.com/ros2/libyaml_vendor.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 78a2eb793c0aefb399f0fc7e9882524868b117c1
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libyaml-vendor-
+
+PackageName: pluginlib
+SPDXID: SPDXRef-Package-pluginlib-
+PackageVersion: 5.8.5
+PackageDownloadLocation: https://github.com/ros/pluginlib.git
+FilesAnalyzed: false
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: BSD-3-Clause
+PackageCopyrightText: NOASSERTION
+PackageComment: commit d681edaa71019ef792daea9e058a91a264f9ef99
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-pluginlib-
+
+PackageName: rcl
+SPDXID: SPDXRef-Package-rcl-
+PackageVersion: 10.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 714150423b6d3ad61ea3d857638b80679c56bdea
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-
+
+PackageName: rcl_interfaces
+SPDXID: SPDXRef-Package-rcl-interfaces-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-interfaces-
+
+PackageName: rcl_logging_implementation
+SPDXID: SPDXRef-Package-rcl-logging-implementation-
+PackageVersion: 3.4.1
+PackageDownloadLocation: https://github.com/ros2/rcl_logging.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 904c0971bd0b3581094af853b76b56304915248e
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-logging-implementation-
+
+PackageName: rcl_logging_interface
+SPDXID: SPDXRef-Package-rcl-logging-interface-
+PackageVersion: 3.4.1
+PackageDownloadLocation: https://github.com/ros2/rcl_logging.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 904c0971bd0b3581094af853b76b56304915248e
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-logging-interface-
+
+PackageName: rcl_logging_noop
+SPDXID: SPDXRef-Package-rcl-logging-noop-
+PackageVersion: 3.4.1
+PackageDownloadLocation: https://github.com/ros2/rcl_logging.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 904c0971bd0b3581094af853b76b56304915248e
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-logging-noop-
+
+PackageName: rcl_yaml_param_parser
+SPDXID: SPDXRef-Package-rcl-yaml-param-parser-
+PackageVersion: 10.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 714150423b6d3ad61ea3d857638b80679c56bdea
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcl-yaml-param-parser-
+
+PackageName: rclcpp
+SPDXID: SPDXRef-Package-rclcpp-
+PackageVersion: 32.0.4
+PackageDownloadLocation: https://github.com/ros2/rclcpp.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 0087b0db057cdb35ff97c1fc994bae660921c8e1
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rclcpp-
+
+PackageName: rcpputils
+SPDXID: SPDXRef-Package-rcpputils-
+PackageVersion: 2.14.5
+PackageDownloadLocation: https://github.com/ros2/rcpputils.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b8775ec03b9412789b34358c738b0e87c53e1b31
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcpputils-
+
+PackageName: rcutils
+SPDXID: SPDXRef-Package-rcutils-
+PackageVersion: 7.1.4
+PackageDownloadLocation: https://github.com/ros2/rcutils.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 849f33c6ceeafb80899c931d761e7f7d2f4a5bdb
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rcutils-
+
+PackageName: rmw
+SPDXID: SPDXRef-Package-rmw-
+PackageVersion: 7.10.3
+PackageDownloadLocation: https://github.com/ros2/rmw.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit a63c727665d92ff560ef30965a5f49b004067d4d
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-
+
+PackageName: rmw_dds_common
+SPDXID: SPDXRef-Package-rmw-dds-common-
+PackageVersion: 6.0.0
+PackageDownloadLocation: https://github.com/ros2/rmw_dds_common.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 2f00e6e9208e925d61330ea92f857b2e67d595ab
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-dds-common-
+
+PackageName: rmw_fastrtps_cpp
+SPDXID: SPDXRef-Package-rmw-fastrtps-cpp-
+PackageVersion: 9.4.11
+PackageDownloadLocation: https://github.com/ros2/rmw_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-fastrtps-cpp-
+
+PackageName: rmw_fastrtps_dynamic_cpp
+SPDXID: SPDXRef-Package-rmw-fastrtps-dynamic-cpp-
+PackageVersion: 9.4.11
+PackageDownloadLocation: https://github.com/ros2/rmw_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-fastrtps-dynamic-cpp-
+
+PackageName: rmw_fastrtps_shared_cpp
+SPDXID: SPDXRef-Package-rmw-fastrtps-shared-cpp-
+PackageVersion: 9.4.11
+PackageDownloadLocation: https://github.com/ros2/rmw_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-fastrtps-shared-cpp-
+
+PackageName: rmw_implementation
+SPDXID: SPDXRef-Package-rmw-implementation-
+PackageVersion: 3.1.7
+PackageDownloadLocation: https://github.com/ros2/rmw_implementation.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 8562ff7d84d9d0abbf57586ab9354289c8b5747f
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-implementation-
+
+PackageName: rmw_implementation_cmake
+SPDXID: SPDXRef-Package-rmw-implementation-cmake-
+PackageVersion: 7.10.3
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit unknown
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-implementation-cmake-
+
+PackageName: rmw_security_common
+SPDXID: SPDXRef-Package-rmw-security-common-
+PackageVersion: 7.10.3
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit unknown
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rmw-security-common-
+
+PackageName: rosgraph_msgs
+SPDXID: SPDXRef-Package-rosgraph-msgs-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosgraph-msgs-
+
+PackageName: rosidl_buffer
+SPDXID: SPDXRef-Package-rosidl-buffer-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-buffer-
+
+PackageName: rosidl_buffer_backend
+SPDXID: SPDXRef-Package-rosidl-buffer-backend-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-buffer-backend-
+
+PackageName: rosidl_buffer_backend_registry
+SPDXID: SPDXRef-Package-rosidl-buffer-backend-registry-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-buffer-backend-registry-
+
+PackageName: rosidl_core_generators
+SPDXID: SPDXRef-Package-rosidl-core-generators-
+PackageVersion: 0.4.3
+PackageDownloadLocation: https://github.com/ros2/rosidl_core.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 2e34a7cb22db268e2bfac06eb8b47615818051ad
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-core-generators-
+
+PackageName: rosidl_core_runtime
+SPDXID: SPDXRef-Package-rosidl-core-runtime-
+PackageVersion: 0.4.3
+PackageDownloadLocation: https://github.com/ros2/rosidl_core.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 2e34a7cb22db268e2bfac06eb8b47615818051ad
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-core-runtime-
+
+PackageName: rosidl_default_generators
+SPDXID: SPDXRef-Package-rosidl-default-generators-
+PackageVersion: 1.8.1
+PackageDownloadLocation: https://github.com/ros2/rosidl_defaults.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 1c730458cbee50e2941f67e441e0fd5a3d3c7e6b
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-default-generators-
+
+PackageName: rosidl_default_runtime
+SPDXID: SPDXRef-Package-rosidl-default-runtime-
+PackageVersion: 1.8.1
+PackageDownloadLocation: https://github.com/ros2/rosidl_defaults.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 1c730458cbee50e2941f67e441e0fd5a3d3c7e6b
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-default-runtime-
+
+PackageName: rosidl_dynamic_typesupport
+SPDXID: SPDXRef-Package-rosidl-dynamic-typesupport-
+PackageVersion: 0.4.1
+PackageDownloadLocation: https://github.com/ros2/rosidl_dynamic_typesupport.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit f9ee0542b725244ba5633cb3c03d2f9cc0da0064
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-dynamic-typesupport-
+
+PackageName: rosidl_dynamic_typesupport_fastrtps
+SPDXID: SPDXRef-Package-rosidl-dynamic-typesupport-fastrtps-
+PackageVersion: 0.5.1
+PackageDownloadLocation: https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit de01f56ccbf80851b5460a3ca169b4ca71c58b48
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-dynamic-typesupport-fastrtps-
+
+PackageName: rosidl_runtime_c
+SPDXID: SPDXRef-Package-rosidl-runtime-c-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-runtime-c-
+
+PackageName: rosidl_runtime_cpp
+SPDXID: SPDXRef-Package-rosidl-runtime-cpp-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-runtime-cpp-
+
+PackageName: rosidl_typesupport_c
+SPDXID: SPDXRef-Package-rosidl-typesupport-c-
+PackageVersion: 3.4.2
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit unknown
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-c-
+
+PackageName: rosidl_typesupport_cpp
+SPDXID: SPDXRef-Package-rosidl-typesupport-cpp-
+PackageVersion: 3.4.2
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit unknown
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-cpp-
+
+PackageName: rosidl_typesupport_fastrtps_c
+SPDXID: SPDXRef-Package-rosidl-typesupport-fastrtps-c-
+PackageVersion: 3.9.7
+PackageDownloadLocation: https://github.com/ros2/rosidl_typesupport_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 014b856d79b46802c81dd244820198e1d846b486
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-fastrtps-c-
+
+PackageName: rosidl_typesupport_fastrtps_cpp
+SPDXID: SPDXRef-Package-rosidl-typesupport-fastrtps-cpp-
+PackageVersion: 3.9.7
+PackageDownloadLocation: https://github.com/ros2/rosidl_typesupport_fastrtps.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 014b856d79b46802c81dd244820198e1d846b486
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-fastrtps-cpp-
+
+PackageName: rosidl_typesupport_interface
+SPDXID: SPDXRef-Package-rosidl-typesupport-interface-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-interface-
+
+PackageName: rosidl_typesupport_introspection_c
+SPDXID: SPDXRef-Package-rosidl-typesupport-introspection-c-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-introspection-c-
+
+PackageName: rosidl_typesupport_introspection_cpp
+SPDXID: SPDXRef-Package-rosidl-typesupport-introspection-cpp-
+PackageVersion: 5.2.2
+PackageDownloadLocation: https://github.com/ros2/rosidl.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit e20a6031e4776f9110b5798f10e4f1be7ad84dba
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-rosidl-typesupport-introspection-cpp-
+
+PackageName: service_msgs
+SPDXID: SPDXRef-Package-service-msgs-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-service-msgs-
+
+PackageName: statistics_msgs
+SPDXID: SPDXRef-Package-statistics-msgs-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-statistics-msgs-
+
+PackageName: std_msgs
+SPDXID: SPDXRef-Package-std-msgs-
+PackageVersion: 5.9.4
+PackageDownloadLocation: https://github.com/ros2/common_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit ea081d8a282f08f4df5f93527c3248674aed954b
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-std-msgs-
+
+PackageName: tracetools
+SPDXID: SPDXRef-Package-tracetools-
+PackageVersion: 8.10.2
+PackageDownloadLocation: https://github.com/ros2/ros2_tracing.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit 1bbbcfd0570f575e2adaa85d6df45d69db08eab8
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-tracetools-
+
+PackageName: type_description_interfaces
+SPDXID: SPDXRef-Package-type-description-interfaces-
+PackageVersion: 2.4.5
+PackageDownloadLocation: https://github.com/ros2/rcl_interfaces.git
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b90e36e4adf5ed878efa2f365a84798f782618cd
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-type-description-interfaces-
+
+PackageName: unique_identifier_msgs
+SPDXID: SPDXRef-Package-unique-identifier-msgs-
+PackageVersion: 2.8.1
+PackageDownloadLocation: https://github.com/ros2/unique_identifier_msgs.git
+FilesAnalyzed: false
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: BSD-3-Clause
+PackageCopyrightText: NOASSERTION
+PackageComment: commit b4779af6b3d3c45e710802a0e7f86113da281ae8
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-unique-identifier-msgs-
+
+##### Third-party libraries #####
+
+PackageName: fastdds
+SPDXID: SPDXRef-Package-fastdds
+PackageVersion: 3.6.3
+PackageDownloadLocation: https://github.com/eProsima/Fast-DDS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: DDS/RTPS transport
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-fastdds
+
+PackageName: fastcdr
+SPDXID: SPDXRef-Package-fastcdr
+PackageVersion: 2.3.8
+PackageDownloadLocation: https://github.com/eProsima/Fast-CDR
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: NOASSERTION
+PackageComment: CDR serialization
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-fastcdr
+
+PackageName: foonathan_memory
+SPDXID: SPDXRef-Package-foonathan_memory
+PackageVersion: 1.4.1
+PackageDownloadLocation: https://github.com/eProsima/memory
+FilesAnalyzed: false
+PackageLicenseConcluded: Zlib
+PackageLicenseDeclared: Zlib
+PackageCopyrightText: NOASSERTION
+PackageComment: allocator, vendor-1.4.1
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-foonathan_memory
+
+PackageName: console_bridge
+SPDXID: SPDXRef-Package-console_bridge
+PackageVersion: 1.0.1
+PackageDownloadLocation: https://github.com/ros/console_bridge
+FilesAnalyzed: false
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: BSD-3-Clause
+PackageCopyrightText: NOASSERTION
+PackageComment: logging
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-console_bridge
+
+PackageName: tinyxml2
+SPDXID: SPDXRef-Package-tinyxml2
+PackageVersion: 11.0.0
+PackageDownloadLocation: https://github.com/leethomason/tinyxml2
+FilesAnalyzed: false
+PackageLicenseConcluded: Zlib
+PackageLicenseDeclared: Zlib
+PackageCopyrightText: NOASSERTION
+PackageComment: XML parsing
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-tinyxml2
+
+PackageName: libyaml
+SPDXID: SPDXRef-Package-libyaml
+PackageVersion: 0.2.5
+PackageDownloadLocation: https://github.com/yaml/libyaml
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: NOASSERTION
+PackageComment: YAML parsing
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libyaml
+
+##### System components #####
+
+PackageName: glibc
+SPDXID: SPDXRef-Package-glibc
+PackageVersion: 2.42
+PackageDownloadLocation: https://www.gnu.org/software/libc/
+FilesAnalyzed: false
+PackageLicenseConcluded: LGPL-2.1-or-later
+PackageLicenseDeclared: LGPL-2.1-or-later
+PackageCopyrightText: NOASSERTION
+PackageComment: C library
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-glibc
+
+PackageName: libstdc++
+SPDXID: SPDXRef-Package-libstdc++
+PackageVersion: 14.3.0
+PackageDownloadLocation: https://gcc.gnu.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageLicenseDeclared: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageCopyrightText: NOASSERTION
+PackageComment: C++ runtime
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libstdc++
+
+PackageName: busybox
+SPDXID: SPDXRef-Package-busybox
+PackageVersion: 1.37.0
+PackageDownloadLocation: https://busybox.net/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: userland; full source in release/source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-busybox
+
+PackageName: linux
+SPDXID: SPDXRef-Package-linux
+PackageVersion: 6.18.66
+PackageDownloadLocation: https://kernel.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: kernel; full source in release/source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-linux
+
+##### Explicitly NOT shipped #####
+PackageName: cyclonedds
+SPDXID: SPDXRef-Package-cyclonedds
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageComment: NOT SHIPPED in this release. License remains TO_VERIFY.

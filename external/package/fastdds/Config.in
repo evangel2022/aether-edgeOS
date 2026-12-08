@@ -1,0 +1,25 @@
+config BR2_PACKAGE_FASTDDS
+	bool "fastdds"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	select BR2_PACKAGE_FASTCDR
+	select BR2_PACKAGE_FOONATHAN_MEMORY
+	select BR2_PACKAGE_ASIO
+	select BR2_PACKAGE_TINYXML2
+	help
+	  eProsima Fast DDS - C++ implementation of the OMG DDS / RTPS
+	  publish-subscribe protocol.
+
+	  Version 3.6.3 is the version locked by AEOS-003-C1 from the
+	  authoritative ROS 2 rosdistro metadata for Lyrical Luth.
+
+	  This is the RMW transport used by rmw_fastrtps.
+
+	  Fast DDS 3.6.3 CMake requirements (verified from source):
+	    fastcdr 2, Asio >= 1.13.0, TinyXML2, foonathan_memory.
+	  Boost is NOT a link-time dependency (see docs/aeos-003-c2).
+
+	  https://github.com/eProsima/Fast-DDS
+
+comment "fastdds needs a toolchain w/ C++, threads"
+	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_TOOLCHAIN_HAS_THREADS

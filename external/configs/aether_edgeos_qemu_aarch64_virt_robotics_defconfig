@@ -1,0 +1,159 @@
+################################################################################
+#
+# Aether-EdgeOS - AArch64 / QEMU virt / TCG / BusyBox
+# AEOS-001-VM  (BR2_EXTERNAL defconfig)
+#
+# Target    : aarch64 (ARMv8-A, Cortex-A53), QEMU "virt", TCG software emulation
+# Kernel    : Linux LTS 6.18.66 (longterm, pinned; not EOL as of build date)
+# Rootfs    : BusyBox init + BusyBox ash, ext4 (128 MiB)
+# Toolchain : Buildroot-internal aarch64 toolchain (glibc, GCC 14.x)
+#             -> no host cross-compiler required, nothing extra installed
+#
+# Regenerate with:
+#   make BR2_EXTERNAL=<this-tree> O=<out> aether_edgeos_qemu_aarch64_virt_defconfig
+#
+################################################################################
+
+# ---------------------------------------------------------------------------
+# Architecture
+# ---------------------------------------------------------------------------
+BR2_aarch64=y
+BR2_cortex_a53=y
+
+# ---------------------------------------------------------------------------
+# Toolchain - built entirely by Buildroot inside the project tree
+# ---------------------------------------------------------------------------
+BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
+BR2_TOOLCHAIN_BUILDROOT_CXX=y
+BR2_TOOLCHAIN_BUILDROOT_USE_SSP=y
+# Pin toolchain kernel headers to the 6.18 LTS series to match the kernel.
+# (BR2_KERNEL_HEADERS_AS_KERNEL cannot be used: kconfig resolves the
+#  toolchain/libc choice before the kernel choice is applied, so glibc's
+#  "headers >= 3.2" dependency fails and silently falls back to uClibc.)
+BR2_KERNEL_HEADERS_6_18=y
+
+# ---------------------------------------------------------------------------
+# System
+# ---------------------------------------------------------------------------
+BR2_TARGET_GENERIC_HOSTNAME="aether-edgeos"
+BR2_TARGET_GENERIC_ISSUE="Welcome to Aether-EdgeOS (AEOS-001-VM)"
+BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
+BR2_TARGET_GENERIC_GETTY_BAUDRATE_115200=y
+BR2_SYSTEM_DHCP="eth0"
+BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_DEVTMPFS=y
+BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW=y
+
+# Root console password.
+#   AEOS-002: authentication is REQUIRED. The plaintext is NOT stored in this
+#   file. It comes from the environment variable AEOS_ROOT_PASSWORD, which
+#   scripts/build.sh populates from scripts/root-credential.sh (random
+#   generation, stored in .credentials/root-password.txt, mode 0600).
+#
+#   kconfig expands $(AEOS_ROOT_PASSWORD) while GENERATING .config, so the
+#   variable must be exported into the make invocation that runs
+#   `..._defconfig` (scripts/build.sh does exactly that). If it is unset at
+#   that moment the value silently becomes empty - post-build.sh then fails
+#   the build on purpose rather than shipping a passwordless image.
+#
+#   The plaintext only lives in .config on the build host (which is outside
+#   the delivery set) and never enters the image, logs, or documents.
+#   A value already starting with $1$/$5$/$6$ is used as a pre-made hash.
+BR2_TARGET_GENERIC_ROOT_PASSWD="$(AEOS_ROOT_PASSWORD)"
+
+# ---------------------------------------------------------------------------
+# Init system: BusyBox init (Phase-1 scope - no systemd)
+# ---------------------------------------------------------------------------
+BR2_INIT_BUSYBOX=y
+
+# ---------------------------------------------------------------------------
+# Root filesystem
+# ---------------------------------------------------------------------------
+BR2_TARGET_ROOTFS_EXT2=y
+BR2_TARGET_ROOTFS_EXT2_4=y
+BR2_TARGET_ROOTFS_EXT2_SIZE="128M"
+
+# ---------------------------------------------------------------------------
+# Linux LTS kernel
+# ---------------------------------------------------------------------------
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.66"
+BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
+BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/linux.config"
+BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
+
+# ---------------------------------------------------------------------------
+# BusyBox
+# ---------------------------------------------------------------------------
+BR2_PACKAGE_BUSYBOX=y
+BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y
+BR2_PACKAGE_BUSYBOX_CONFIG="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/busybox.config"
+
+# ---------------------------------------------------------------------------
+# Networking / diagnostics tooling used by Phase-1 validation
+# ---------------------------------------------------------------------------
+BR2_PACKAGE_IPROUTE2=y
+BR2_PACKAGE_IPUTILS=y
+BR2_PACKAGE_IPUTILS_PING=y
+BR2_PACKAGE_ETHTOOL=y
+BR2_PACKAGE_PROCPS_NG=y
+BR2_PACKAGE_LESS=y
+BR2_PACKAGE_E2FSPROGS=y
+BR2_PACKAGE_E2FSPROGS_E2FSCK=y
+
+# ---------------------------------------------------------------------------
+# libyaml 0.2.5 -- YAML 1.1 parser (MIT)
+# Required by the ROS 2 stack: rcl_yaml_param_parser links libyaml.
+# Enabled under AEOS-003-C1-BATCH1 (see docs/aeos-003-c1/).
+# ---------------------------------------------------------------------------
+BR2_PACKAGE_LIBYAML=y
+
+# ---------------------------------------------------------------------------
+# ROS 2 DDS transport stack (AEOS-003-C2-BATCH1)
+#
+# Goal: the minimum chain that lets rmw_fastrtps be built for AArch64.
+#
+# Pinned to the AEOS-003-C1 authoritative versions:
+#   Fast DDS 3.6.3  / Fast CDR 2.3.8 / foonathan-memory vendor-1.4.1
+#
+# Boost is deliberately NOT enabled. Fast DDS 3.6.3 does not link Boost; its
+# FindThirdpartyBoost.cmake only try-compiles the Boost headers bundled inside
+# thirdparty/ to decide whether to enable the optional SHM transport. See
+# docs/aeos-003-c2/C2-1-dependency-audit.md.
+#
+# asio is required (>= 1.13.0) and is header-only.
+# ---------------------------------------------------------------------------
+BR2_PACKAGE_ASIO=y
+BR2_PACKAGE_FOONATHAN_MEMORY=y
+BR2_PACKAGE_FASTCDR=y
+BR2_PACKAGE_CONSOLE_BRIDGE=y
+BR2_PACKAGE_FASTDDS=y
+
+# ---------------------------------------------------------------------------
+# Aether core (Rust): aetherd daemon + aether-tui
+# ---------------------------------------------------------------------------
+BR2_PACKAGE_AETHER_CORE=y
+
+# ---------------------------------------------------------------------------
+# Root filesystem overlay: init scripts, TUI profile, daemon config
+# ---------------------------------------------------------------------------
+# Robotics adds a second overlay layer that installs /opt/ros/lyrical and the
+# ros-runtime control script. Edge keeps the single base overlay.
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/rootfs-overlay $(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/rootfs-overlay-ros"
+
+# ---------------------------------------------------------------------------
+# Post-build / post-image hooks (OS branding + artifact manifest)
+# ---------------------------------------------------------------------------
+BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/post-build.sh $(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/post-build-ros-shell.sh"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/post-image.sh"
+
+# ---------------------------------------------------------------------------
+# AEOS-004: unprivileged ROS runtime + resource isolation
+#
+#  * users-table creates the unprivileged `ros` account (uid=gid=1000) that
+#    every ROS 2 process runs as.
+#  * S46cgroupros mounts cgroup v2 and creates /sys/fs/cgroup/aether-ros with
+#    cpu.max / memory.max / pids.max.
+# Neither entry exists in the Edge Edition: it ships no ROS runtime at all.
+# ---------------------------------------------------------------------------
+BR2_ROOTFS_USERS_TABLES="$(BR2_EXTERNAL_AETHER_EDGEOS_PATH)/board/aether-edgeos/users-table-robotics.txt"

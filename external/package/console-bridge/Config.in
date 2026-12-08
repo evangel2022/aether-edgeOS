@@ -1,0 +1,14 @@
+config BR2_PACKAGE_CONSOLE_BRIDGE
+	bool "console-bridge"
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  Simple logging library used by ROS 2 (class_loader / pluginlib).
+
+	  Entering the dependency graph via: console_bridge_vendor ->
+	  class_loader -> pluginlib -> rosidl_buffer_backend_registry ->
+	  rmw_fastrtps_cpp.
+
+	  https://github.com/ros/console_bridge
+
+comment "console-bridge needs a toolchain w/ C++"
+	depends on !BR2_INSTALL_LIBSTDCPP

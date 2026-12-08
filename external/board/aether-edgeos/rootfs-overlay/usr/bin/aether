@@ -1,0 +1,6 @@
+#!/bin/sh
+# Aether-EdgeOS - launch the Aether TUI.
+#
+# This is what a normal user runs to open the system interface. It deliberately
+# execs the TUI so there is no extra shell process in between.
+exec /usr/bin/aether-tui "$@"

@@ -1,0 +1,15 @@
+[package]
+name = "aether-common"
+description = "Aether-EdgeOS shared types, errors and protocol constants"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+# Intentionally empty: aether-common must stay dependency-free so that every
+# other component (including the boot-path config loader) can use it without
+# dragging in proc-macro/build cost or binary size.
+
+[features]
+default = []

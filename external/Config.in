@@ -1,0 +1,18 @@
+# Aether-EdgeOS BR2_EXTERNAL tree
+#
+# AEOS-002: adds the Rust system core (aetherd + aether-tui).
+# AEOS-003-C2: adds the ROS 2 DDS transport stack (Fast DDS + deps).
+
+menu "Aether-EdgeOS custom packages"
+
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/aether-core/Config.in"
+
+comment "ROS 2 DDS transport stack (AEOS-003-C2)"
+
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/asio/Config.in"
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/foonathan-memory/Config.in"
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/fastcdr/Config.in"
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/console-bridge/Config.in"
+source "$BR2_EXTERNAL_AETHER_EDGEOS_PATH/package/fastdds/Config.in"
+
+endmenu

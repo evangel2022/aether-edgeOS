@@ -1,0 +1,8 @@
+config BR2_PACKAGE_ASIO
+	bool "asio"
+	help
+	  Standalone header-only C++ library for network and low-level I/O.
+
+	  Required by Fast DDS (eprosima_find_thirdparty(Asio asio VERSION 1.13.0)).
+
+	  https://think-async.com/Asio/

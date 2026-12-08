@@ -1,0 +1,15 @@
+config BR2_PACKAGE_AETHER_CORE
+	bool "aether-core"
+	depends on BR2_aarch64
+	help
+	  Aether-EdgeOS Rust system core: the aetherd daemon and the aether-tui
+	  terminal interface.
+
+	  Build requirements:
+	  * a host Rust toolchain (rustc + cargo) with the
+	    aarch64-unknown-linux-gnu target installed on the build machine;
+	  * no network access - all crates are vendored in aether-core/vendor.
+
+	  See docs/aeos-002/B-rust-workspace.md.
+
+	  https://aether.invalid/edgeos

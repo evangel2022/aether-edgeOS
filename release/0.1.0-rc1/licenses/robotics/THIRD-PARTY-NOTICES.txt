@@ -1,0 +1,350 @@
+================================================================================
+Aether-EdgeOS -- THIRD-PARTY NOTICES
+================================================================================
+
+This image (Aether-EdgeOS Robotics Edition) contains third-party software.
+This file lists every third-party component distributed in the image together
+with its license and the location of its full license text.
+
+Aether-EdgeOS itself is the work of the Aether-EdgeOS project.
+
+Generated automatically from the actual image contents and source trees.
+================================================================================
+
+SECTION 1 -- ROS 2 packages (51 packages)
+------------------------------------------------------------------------
+  action_msgs
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/action_msgs/LICENSE
+  ament_index_cpp
+    version : 1.13.3
+    license : Apache License 2.0
+    source  : https://github.com/ament/ament_index.git
+    commit  : fec7e400bb2a50f32e1683482bf93da0b480839d
+    license text: share/licenses/ros2/ament_index_cpp/LICENSE
+  ament_index_python
+    version : 1.13.3
+    license : Apache License 2.0
+    source  : https://github.com/ament/ament_index.git
+    commit  : fec7e400bb2a50f32e1683482bf93da0b480839d
+    license text: share/licenses/ros2/ament_index_python/LICENSE
+  builtin_interfaces
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/builtin_interfaces/LICENSE
+  class_loader
+    version : 2.9.4
+    license : BSD
+    source  : https://github.com/ros/class_loader.git
+    commit  : 17942b2f1fc283aded709786b176ef694dbf2778
+    license text: share/licenses/ros2/class_loader/LICENSE
+  console_bridge_vendor
+    version : 1.9.1
+    license : Apache License 2.0|BSD
+    source  : https://github.com/ros2/console_bridge_vendor.git
+    commit  : 1a1650a2cdc1e386d496aff42bb3aca537075763
+    license text: share/licenses/ros2/console_bridge_vendor/LICENSE
+  libstatistics_collector
+    version : 2.1.2
+    license : Apache License 2.0
+    source  : https://github.com/ros-tooling/libstatistics_collector.git
+    commit  : 7ce1d52494c52ba20fc38ad4f72d006d40346135
+    license text: share/licenses/ros2/libstatistics_collector/LICENSE
+  libyaml_vendor
+    version : 1.8.1
+    license : Apache License 2.0|MIT
+    source  : https://github.com/ros2/libyaml_vendor.git
+    commit  : 78a2eb793c0aefb399f0fc7e9882524868b117c1
+    license text: share/licenses/ros2/libyaml_vendor/LICENSE
+  pluginlib
+    version : 5.8.5
+    license : BSD
+    source  : https://github.com/ros/pluginlib.git
+    commit  : d681edaa71019ef792daea9e058a91a264f9ef99
+    license text: share/licenses/ros2/pluginlib/LICENSE
+  rcl
+    version : 10.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl.git
+    commit  : 714150423b6d3ad61ea3d857638b80679c56bdea
+    license text: share/licenses/ros2/rcl/LICENSE
+  rcl_interfaces
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/rcl_interfaces/LICENSE
+  rcl_logging_implementation
+    version : 3.4.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_logging.git
+    commit  : 904c0971bd0b3581094af853b76b56304915248e
+    license text: share/licenses/ros2/rcl_logging_implementation/LICENSE
+  rcl_logging_interface
+    version : 3.4.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_logging.git
+    commit  : 904c0971bd0b3581094af853b76b56304915248e
+    license text: share/licenses/ros2/rcl_logging_interface/LICENSE
+  rcl_logging_noop
+    version : 3.4.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_logging.git
+    commit  : 904c0971bd0b3581094af853b76b56304915248e
+    license text: share/licenses/ros2/rcl_logging_noop/LICENSE
+  rcl_yaml_param_parser
+    version : 10.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl.git
+    commit  : 714150423b6d3ad61ea3d857638b80679c56bdea
+    license text: share/licenses/ros2/rcl_yaml_param_parser/LICENSE
+  rclcpp
+    version : 32.0.4
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rclcpp.git
+    commit  : 0087b0db057cdb35ff97c1fc994bae660921c8e1
+    license text: share/licenses/ros2/rclcpp/LICENSE
+  rcpputils
+    version : 2.14.5
+    license : Apache License 2.0|BSD-3-Clause
+    source  : https://github.com/ros2/rcpputils.git
+    commit  : b8775ec03b9412789b34358c738b0e87c53e1b31
+    license text: share/licenses/ros2/rcpputils/LICENSE
+  rcutils
+    version : 7.1.4
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcutils.git
+    commit  : 849f33c6ceeafb80899c931d761e7f7d2f4a5bdb
+    license text: share/licenses/ros2/rcutils/LICENSE
+  rmw
+    version : 7.10.3
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw.git
+    commit  : a63c727665d92ff560ef30965a5f49b004067d4d
+    license text: share/licenses/ros2/rmw/LICENSE
+  rmw_dds_common
+    version : 6.0.0
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw_dds_common.git
+    commit  : 2f00e6e9208e925d61330ea92f857b2e67d595ab
+    license text: share/licenses/ros2/rmw_dds_common/LICENSE
+  rmw_fastrtps_cpp
+    version : 9.4.11
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw_fastrtps.git
+    commit  : c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+    license text: share/licenses/ros2/rmw_fastrtps_cpp/LICENSE
+  rmw_fastrtps_dynamic_cpp
+    version : 9.4.11
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw_fastrtps.git
+    commit  : c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+    license text: share/licenses/ros2/rmw_fastrtps_dynamic_cpp/LICENSE
+  rmw_fastrtps_shared_cpp
+    version : 9.4.11
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw_fastrtps.git
+    commit  : c7b3078f8fc8347bb5d4743538dd8f63f8f22c84
+    license text: share/licenses/ros2/rmw_fastrtps_shared_cpp/LICENSE
+  rmw_implementation
+    version : 3.1.7
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rmw_implementation.git
+    commit  : 8562ff7d84d9d0abbf57586ab9354289c8b5747f
+    license text: share/licenses/ros2/rmw_implementation/LICENSE
+  rmw_implementation_cmake
+    version : 7.10.3
+    license : Apache License 2.0
+    source  : unknown
+    commit  : unknown
+    license text: share/licenses/ros2/rmw_implementation_cmake/LICENSE
+  rmw_security_common
+    version : 7.10.3
+    license : Apache License 2.0
+    source  : unknown
+    commit  : unknown
+    license text: share/licenses/ros2/rmw_security_common/LICENSE
+  rosgraph_msgs
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/rosgraph_msgs/LICENSE
+  rosidl_buffer
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_buffer/LICENSE
+  rosidl_buffer_backend
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_buffer_backend/LICENSE
+  rosidl_buffer_backend_registry
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_buffer_backend_registry/LICENSE
+  rosidl_core_generators
+    version : 0.4.3
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_core.git
+    commit  : 2e34a7cb22db268e2bfac06eb8b47615818051ad
+    license text: share/licenses/ros2/rosidl_core_generators/LICENSE
+  rosidl_core_runtime
+    version : 0.4.3
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_core.git
+    commit  : 2e34a7cb22db268e2bfac06eb8b47615818051ad
+    license text: share/licenses/ros2/rosidl_core_runtime/LICENSE
+  rosidl_default_generators
+    version : 1.8.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_defaults.git
+    commit  : 1c730458cbee50e2941f67e441e0fd5a3d3c7e6b
+    license text: share/licenses/ros2/rosidl_default_generators/LICENSE
+  rosidl_default_runtime
+    version : 1.8.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_defaults.git
+    commit  : 1c730458cbee50e2941f67e441e0fd5a3d3c7e6b
+    license text: share/licenses/ros2/rosidl_default_runtime/LICENSE
+  rosidl_dynamic_typesupport
+    version : 0.4.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_dynamic_typesupport.git
+    commit  : f9ee0542b725244ba5633cb3c03d2f9cc0da0064
+    license text: share/licenses/ros2/rosidl_dynamic_typesupport/LICENSE
+  rosidl_dynamic_typesupport_fastrtps
+    version : 0.5.1
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps.git
+    commit  : de01f56ccbf80851b5460a3ca169b4ca71c58b48
+    license text: share/licenses/ros2/rosidl_dynamic_typesupport_fastrtps/LICENSE
+  rosidl_runtime_c
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_runtime_c/LICENSE
+  rosidl_runtime_cpp
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_runtime_cpp/LICENSE
+  rosidl_typesupport_c
+    version : 3.4.2
+    license : Apache License 2.0
+    source  : unknown
+    commit  : unknown
+    license text: share/licenses/ros2/rosidl_typesupport_c/LICENSE
+  rosidl_typesupport_cpp
+    version : 3.4.2
+    license : Apache License 2.0
+    source  : unknown
+    commit  : unknown
+    license text: share/licenses/ros2/rosidl_typesupport_cpp/LICENSE
+  rosidl_typesupport_fastrtps_c
+    version : 3.9.7
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_typesupport_fastrtps.git
+    commit  : 014b856d79b46802c81dd244820198e1d846b486
+    license text: share/licenses/ros2/rosidl_typesupport_fastrtps_c/LICENSE
+  rosidl_typesupport_fastrtps_cpp
+    version : 3.9.7
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl_typesupport_fastrtps.git
+    commit  : 014b856d79b46802c81dd244820198e1d846b486
+    license text: share/licenses/ros2/rosidl_typesupport_fastrtps_cpp/LICENSE
+  rosidl_typesupport_interface
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_typesupport_interface/LICENSE
+  rosidl_typesupport_introspection_c
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_typesupport_introspection_c/LICENSE
+  rosidl_typesupport_introspection_cpp
+    version : 5.2.2
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rosidl.git
+    commit  : e20a6031e4776f9110b5798f10e4f1be7ad84dba
+    license text: share/licenses/ros2/rosidl_typesupport_introspection_cpp/LICENSE
+  service_msgs
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/service_msgs/LICENSE
+  statistics_msgs
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/statistics_msgs/LICENSE
+  std_msgs
+    version : 5.9.4
+    license : Apache License 2.0
+    source  : https://github.com/ros2/common_interfaces.git
+    commit  : ea081d8a282f08f4df5f93527c3248674aed954b
+    license text: share/licenses/ros2/std_msgs/LICENSE
+  tracetools
+    version : 8.10.2
+    license : Apache 2.0
+    source  : https://github.com/ros2/ros2_tracing.git
+    commit  : 1bbbcfd0570f575e2adaa85d6df45d69db08eab8
+    license text: share/licenses/ros2/tracetools/LICENSE
+  type_description_interfaces
+    version : 2.4.5
+    license : Apache License 2.0
+    source  : https://github.com/ros2/rcl_interfaces.git
+    commit  : b90e36e4adf5ed878efa2f365a84798f782618cd
+    license text: share/licenses/ros2/type_description_interfaces/LICENSE
+  unique_identifier_msgs
+    version : 2.8.1
+    license : BSD
+    source  : https://github.com/ros2/unique_identifier_msgs.git
+    commit  : b4779af6b3d3c45e710802a0e7f86113da281ae8
+    license text: share/licenses/ros2/unique_identifier_msgs/LICENSE
+
+SECTION 2 -- Third-party libraries
+------------------------------------------------------------------------
+  Fast DDS 3.6.3            eProsima          Apache-2.0
+    source: https://github.com/eProsima/Fast-DDS
+  Fast CDR 2.3.8            eProsima          Apache-2.0
+    source: https://github.com/eProsima/Fast-CDR
+  foonathan_memory 1.4.1    eProsima fork     Zlib
+    source: https://github.com/eProsima/memory (tag vendor-1.4.1)
+  console_bridge 1.0.1      ros               BSD-3-Clause
+    source: https://github.com/ros/console_bridge
+  tinyxml2 11.0.0           Lee Thomason      Zlib
+    source: https://github.com/leethomason/tinyxml2
+  libyaml 0.2.5             Kirill Simonov    MIT
+    source: https://github.com/yaml/libyaml
+
+SECTION 3 -- System libraries
+------------------------------------------------------------------------
+  glibc 2.42                GNU Project       LGPL-2.1-or-later
+  libstdc++ / libgcc        GNU Project       GPL-3.0-or-later WITH GCC-exception-3.1
+  ncurses 6.6               GNU Project       MIT-like (ncurses license)
+  e2fsprogs 1.47.3          Theodore Ts'o     GPL-2.0 / LGPL-2.1 (per component)
+  util-linux 2.41.4         util-linux        GPL-2.0-or-later / BSD-3-Clause (per component)
+  BusyBox 1.37.0            Erik Andersen     GPL-2.0-only
+  Linux kernel 6.18.66      Linux Foundation  GPL-2.0-only
+
+================================================================================
+Full license texts are installed under share/licenses/ in this image.
+================================================================================;

@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aether-common",
+    "crates/aether-config",
+    "crates/aether-logging",
+    "crates/aether-ipc",
+    "crates/aether-device",
+    "crates/aether-runtime",
+    "crates/aether-monitor",
+    "crates/aether-tui",
+    "crates/aetherd",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.75"
+license = "GPL-2.0-only"
+authors = ["Aether-EdgeOS"]
+repository = "https://aether.invalid/edgeos"
+
+[workspace.dependencies]
+aether-common  = { path = "crates/aether-common" }
+aether-config  = { path = "crates/aether-config" }
+aether-logging = { path = "crates/aether-logging" }
+aether-ipc     = { path = "crates/aether-ipc" }
+aether-device  = { path = "crates/aether-device" }
+aether-runtime = { path = "crates/aether-runtime" }
+aether-monitor = { path = "crates/aether-monitor" }
+aether-tui     = { path = "crates/aether-tui" }
+
+# Dependencies actually in use across the workspace.
+libc = "0.2"
+
+# NOTE: no `serde` / `serde_json` / `toml`. The configuration format is a
+# hand-written `key = value` parser (see aether-config) and the IPC wire format
+# is a hand-written line codec (see aether-ipc), both deliberately chosen to
+# keep the boot path free of proc-macro and parser dependencies. This is
+# recorded in docs/aeos-002/B-rust-workspace.md. Only add a dependency when a
+# real need appears — image size and startup time are hard requirements.
+
+# ---- Build profiles ------------------------------------------------------
+# Priority: fast startup, small size, no unnecessary runtime.
+[profile.release]
+opt-level = "z"        # optimise for size
+lto = "fat"            # whole-program LTO
+codegen-units = 1      # best size/optimisation
+panic = "abort"        # no unwinding machinery
+strip = "symbols"      # strip on link
+overflow-checks = false
+
+# Fast iteration for tests
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.bench]
+inherits = "release"
+debug = false

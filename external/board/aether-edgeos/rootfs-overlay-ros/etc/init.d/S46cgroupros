@@ -1,0 +1,92 @@
+#!/bin/sh
+################################################################################
+# Aether-EdgeOS -- mount cgroup v2 and set up the ROS confinement subtree
+#
+# AEOS-004-C. Runs from /etc/init.d/S46cgroupros (Robotics Edition only).
+#
+# Why a separate mount: the kernel exposes a unified hierarchy at cgroup2fs.
+# We mount it at /sys/fs/cgroup (the standard location) so that the usual
+# tooling and our own scripts find a predictable layout.
+#
+# Controllers: we DELEGATE only what we use (cpu, memory, pids). Delegation is
+# expressed through the '+ctl' subtree flags below -- a controller that is not
+# delegated simply has no interface file in the child, which is the correct
+# fail-safe behaviour.
+################################################################################
+
+CGROOT=/sys/fs/cgroup
+ROSCG=$CGROOT/aether-ros
+
+log() { printf "cgroupros: %s\n" "$1"; }
+
+# ---- 1. mount the unified hierarchy ----------------------------------------
+if ! grep -q " $CGROOT " /proc/mounts 2>/dev/null; then
+    mkdir -p "$CGROOT"
+    if mount -t cgroup2 none "$CGROOT" 2>/dev/null; then
+        log "mounted cgroup2 at $CGROOT"
+    else
+        # Fall back to mounting in a private place; init still proceeds.
+        CGROOT=/run/cgroup2
+        ROSCG=$CGROOT/aether-ros
+        mkdir -p "$CGROOT"
+        if ! mount -t cgroup2 none "$CGROOT" 2>/dev/null; then
+            log "FAILED to mount cgroup2 -- resource isolation unavailable"
+            exit 1
+        fi
+        log "mounted cgroup2 at $CGROOT (fallback)"
+    fi
+else
+    log "cgroup2 already mounted at $CGROOT"
+fi
+
+# ---- 2. verify cgroup2 (not v1) --------------------------------------------
+if [ ! -f "$CGROOT/cgroup.controllers" ]; then
+    log "ERROR: $CGROOT is not a cgroup2 hierarchy"
+    exit 1
+fi
+log "controllers: $(cat "$CGROOT/cgroup.controllers" 2>/dev/null)"
+
+# ---- 3. create the ROS subtree and delegate controllers --------------------
+mkdir -p "$ROSCG" 2>/dev/null
+# The root's subtree_control must enable a controller before children can use it,
+# and the child's subtree_control must list '+ctl' so descendants can be created.
+ROOT_CTL="$CGROOT/cgroup.subtree_control"
+for c in cpu memory pids; do
+    if grep -qw "$c" "$CGROOT/cgroup.controllers" 2>/dev/null; then
+        echo "+$c" > "$ROOT_CTL" 2>/dev/null || true
+    fi
+done
+log "root subtree_control: $(cat "$ROOT_CTL" 2>/dev/null)"
+log "ros subtree_control : $(cat "$ROSCG/cgroup.subtree_control" 2>/dev/null)"
+
+# ---- 4. apply the limits (best effort: report, never abort the boot) -------
+#   cpu.max      "<quota> <period>"  -> 20000/100000 = 20% of one CPU
+#   memory.max   bytes               -> 128 MiB hard cap
+#   pids.max     count               -> 256 processes/threads
+# Rationale: a minimal ROS 2 node measures ~26 MiB RSS (C3 measurement), so
+# 128 MiB leaves headroom for a node plus its DDS threads while still bounding
+# a runaway. 20% CPU keeps the Core and the TUI responsive under TCG.
+set_limit() { # file value label
+    if [ -e "$ROSCG/$1" ]; then
+        if printf '%s\n' "$2" > "$ROSCG/$1" 2>/dev/null; then
+            log "  $3 = $(cat "$ROSCG/$1" 2>/dev/null)"
+        else
+            log "  $3 FAILED to set ($2)"
+        fi
+    else
+        log "  $3 UNAVAILABLE (controller not delegated)"
+    fi
+}
+set_limit cpu.max    "20000 100000" "cpu.max"
+set_limit memory.max "134217728"    "memory.max"
+set_limit pids.max   "256"          "pids.max"
+
+# ---- 5. ownership: the ros user must be able to move a process INTO the
+#      cgroup (cgroup.procs is writable only by the cgroup owner). -----------
+if grep -q '^ros:' /etc/passwd 2>/dev/null; then
+    chown ros:ros "$ROSCG" 2>/dev/null || true
+    log "  $ROSCG owner: $(ls -ld "$ROSCG" 2>/dev/null | awk '{print $3":"$4}')"
+fi
+
+log "setup complete"
+exit 0

@@ -1,0 +1,10 @@
+[package]
+name = "aether-logging"
+description = "Aether-EdgeOS structured logging with levels, fields and sinks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+aether-common = { workspace = true }

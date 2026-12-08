@@ -1,0 +1,74 @@
+================================================================================
+Aether-EdgeOS -- THIRD-PARTY NOTICES (Edge Edition)
+================================================================================
+
+The Edge Edition contains NO ROS 2 runtime and no ROS 2 packages.
+It contains only the base operating system components listed below.
+
+Full license texts are installed under:
+  /usr/share/licenses/aether-edgeos/system/<component>/
+A machine-readable SBOM is installed at:
+  /usr/share/licenses/aether-edgeos/sbom-edge.spdx
+
+================================================================================
+SECTION 1 -- System components
+================================================================================
+
+  BusyBox 1.37.0
+    license: GPL-2.0-only
+    source : https://busybox.net/
+    text   : system/busybox/LICENSE
+
+  Linux kernel 6.18.66
+    license: GPL-2.0-only  (with the Linux syscall note exception)
+    source : https://kernel.org/
+    text   : system/linux/COPYING
+             system/linux/LICENSES/preferred/GPL-2.0
+             system/linux/LICENSES/exceptions/Linux-syscall-note
+
+  GNU C Library (glibc) 2.42
+    license: LGPL-2.1-or-later
+    source : https://www.gnu.org/software/libc/
+    text   : system/glibc/COPYING
+
+  GNU Compiler Collection runtime (libstdc++, libgcc) 14.3.0
+    license: GPL-3.0-or-later WITH GCC-exception-3.1
+    source : https://gcc.gnu.org/
+    text   : system/gcc/COPYING
+
+  ncurses 6.6
+    license: MIT-style (ncurses license)
+    source : https://invisible-island.net/ncurses/
+    text   : system/ncurses/COPYING
+
+  e2fsprogs 1.47.3
+    license: GPL-2.0 / LGPL-2.1 (per component)
+    source : https://e2fsprogs.sourceforge.net/
+    text   : system/e2fsprogs/COPYING
+
+  util-linux 2.41.4
+    license: GPL-2.0-or-later / BSD-3-Clause (per component)
+    source : https://github.com/util-linux/util-linux
+    text   : system/util-linux/COPYING
+
+================================================================================
+SECTION 2 -- Aether-EdgeOS itself
+================================================================================
+
+  Aether-EdgeOS (aetherd, aether-tui and related crates)
+    license: TO_VERIFY -- the project has not yet declared a license.
+    See the Robotics SBOM for the same TO_VERIFY status.
+
+================================================================================
+SECTION 3 -- Source availability (GPL compliance)
+================================================================================
+
+  BusyBox and the Linux kernel are licensed under GPL-2.0, which requires that
+  recipients of the binaries be able to obtain the corresponding source.
+
+  The complete build description (Buildroot external tree, defconfig, kernel
+  config and BusyBox config) is distributed with the project so that the exact
+  binaries can be rebuilt from upstream sources.
+
+  A formal source offer document is still TO_VERIFY before any public release.
+================================================================================

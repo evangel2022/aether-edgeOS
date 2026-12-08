@@ -1,0 +1,53 @@
+==================================================================
+ Aether-EdgeOS 0.1.0-rc1 -- BUILD MANIFEST
+ Generated: 2026-12-08
+==================================================================
+
+## Toolchain
+  Buildroot      : 2026.02.3
+  Host           : Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+  Cross GCC      : aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2026.02.3) 14.3.0
+  Binutils       : GNU ld (GNU Binutils) 2.44
+  Rust (host)    : rustc 1.100.1 (20ddd0171 2026-11-25)
+  Cargo          : cargo 1.100.1 (3acc79c0c 2026-11-05)
+  Target         : aarch64-buildroot-linux-gnu (glibc 2.42)
+
+## Configuration files
+  edge defconfig      : c80bdeb9e2d5107ed53c49795d25d5360f75e897867594eea55979595cc4c412
+  robotics defconfig  : fd8a9708a8d0f4ff21b01a6e69443f80c5a9405d9fefc4c356eb6b8c799b3135
+  linux.config        : 57def0af54fca8662105c53d3b998cc0fd19cbe46273889415069a9873eb24f2
+  busybox.config      : 2df88ee0d23473d50c4636e6432aa1c075c45f77fcca58fbce314a2b5e2b6a40
+  build.sh            : f280b76c05b968ce0918820a525fa21dedb84513eb290fe071245832145e19a9
+  root-credential.sh  : f38bd49155d58fcbc040f1a508782c7b6b9e99a40e4be3463c1fa8649855c6d2
+
+## Overlay / runtime files (Robotics)
+  ros-runtime                                                        2ba8c87ecad17b42f1d45dab4c05c9458ef44bdfed04d56d99735588ab4f652b
+  S46cgroupros                                                       d6d6087168cdbc9a237c698da3b64e88da006ab938c6b605909c471fc0ef8803
+  post-build-ros-shell.sh                                            fc2b7b58362b712f709819fdca9fc9c933445390ceb4b1fc96d8f3747c8f8a3a
+  users-table-robotics.txt                                           87ab8b0db19cf19b4f5dd25ee459e3452ae63c6e7d7ba968bbb485e0d7b52cb5
+
+## Core versions
+  Linux kernel   : 6.18.66
+  BusyBox        : 1.37.0
+  glibc          : 2.42
+  ROS 2          : Lyrical Luth
+  Fast DDS       : 3.6.3
+  Fast CDR       : 2.3.8
+  rmw_fastrtps   : 9.4.11
+  foonathan      : vendor-1.4.1 (eProsima memory fork)
+
+## Image hashes
+  --- edge ---
+    Image        3fb7a38098228c108d087b98cf3b08f36c5ab7a39c09cd4989d6ed783cc316cc
+    rootfs.ext2  4f0786eb9006f1fe2bf04983062a0e31f6f0c288bf055995a5f32cc6261fa2ce
+    rootfs.tar   c0f07ca3879adf9caca22959262dba88d6031c72e781d96573373e6d816fb9f3
+  --- robotics ---
+    Image        c67c4f95a4e4e8849435db51bfc068472b04f71b3fc62277f49341d129726616
+    rootfs.ext2  21abc267b16d9647c33945b683e2ecf7ee4c0cf0b461ef4642188ab7b5c2f078
+    rootfs.tar   596c169dc4b3f236a8fef5fa7da971746ed7e04437a8d7d1d29fcf88fa2b64cb
+
+## Build environment note
+  All builds performed in WSL2 native ext4 workspaces via scripts/build.sh
+  with redaction enforced by aeos_run_redacted. No bare make was used.
+  Networks: only the pre-populated Buildroot download cache was used for
+  sources; no live repository clone participated in these builds.

@@ -1,0 +1,249 @@
+#!/bin/sh
+################################################################################
+# Aether-EdgeOS -- ROS 2 runtime control (Robotics Edition only)
+#
+# AEOS-004: the runtime now runs as the UNPRIVILEGED account `ros` inside a
+# cgroup v2 subtree with CPU / memory / pid limits.
+#
+# Design constraints:
+#   - ROS never runs as root (root would defeat the whole point).
+#   - ROS cannot reach any privileged Aether IPC method (enforced server-side).
+#   - A ROS failure must never affect aetherd or the TUI.
+#   - Nothing starts at boot: the operator starts it explicitly.
+#
+# Usage: ros-runtime {start|stop|status|selftest|limits|run <prog>}
+################################################################################
+
+ROS_PREFIX=/opt/ros/lyrical
+SETUP=$ROS_PREFIX/setup.bash
+RUNDIR=/run/ros-runtime
+CGROOT=/sys/fs/cgroup
+ROSCG=$CGROOT/aether-ros
+ROS_USER=ros
+LOGDIR=/var/log/ros
+PIDFILE=$RUNDIR/pids
+
+have_ros_user() { grep -q "^$ROS_USER:" /etc/passwd 2>/dev/null; }
+
+cg_path() {
+    if [ -d "$ROSCG" ]; then echo "$ROSCG"
+    elif [ -d /run/cgroup2/aether-ros ]; then echo /run/cgroup2/aether-ros
+    else echo ""; fi
+}
+
+prepare_dirs() {
+    mkdir -p "$RUNDIR" "$LOGDIR"
+    if have_ros_user; then
+        chown "$ROS_USER:$ROS_USER" "$RUNDIR" "$LOGDIR" 2>/dev/null
+        chmod 0750 "$RUNDIR" "$LOGDIR"
+    fi
+}
+
+# Runs "$@" as the unprivileged ROS user, inside the ROS cgroup.
+run_as_ros() {
+    CG=$(cg_path)
+    if [ -z "$CG" ]; then
+        echo "ros-runtime: WARNING no cgroup found; running without limits" >&2
+        setsid su -s /bin/sh "$ROS_USER" -c "$1" &
+        echo $! >> "$PIDFILE"
+        return 0
+    fi
+    # Move THIS shell into the cgroup; children inherit the membership.
+    if [ -w "$CG/cgroup.procs" ]; then
+        echo $$ > "$CG/cgroup.procs" 2>/dev/null || \
+            echo "ros-runtime: WARNING could not enter $CG" >&2
+    fi
+    setsid su -s /bin/sh "$ROS_USER" -c "$1" &
+    echo $! >> "$PIDFILE"
+}
+
+start() {
+    printf "Starting ROS 2 runtime: "
+    [ -f "$SETUP" ] || { echo "not installed"; return 1; }
+    have_ros_user || { echo "FAILED (no $ROS_USER account)"; return 1; }
+    prepare_dirs
+
+    # shellcheck disable=SC1090
+    . "$SETUP"
+    export ROS_LOG_DIR="$LOGDIR"
+
+    # `su` drops environment; pass what ROS needs explicitly.
+    run_as_ros "env -i HOME=/var/lib/ros PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+        ROS_DISTRO=lyrical ROS_VERSION=2 \
+        RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+        LD_LIBRARY_PATH=$ROS_PREFIX/lib \
+        AMENT_PREFIX_PATH=$ROS_PREFIX \
+        ROS_LOG_DIR=$LOGDIR \
+        $ROS_PREFIX/bin/aether_listener > $LOGDIR/listener.log 2>&1"
+
+    if grep -q "^$ROS_USER:" /etc/passwd 2>/dev/null; then
+        echo "OK (user=$ROS_USER cgroup=$(cg_path))"
+    fi
+    return 0
+}
+
+stop() {
+    printf "Stopping ROS 2 runtime: "
+    if [ -f "$PIDFILE" ]; then
+        while read -r p; do
+            [ -n "$p" ] && kill "$p" 2>/dev/null
+        done < "$PIDFILE"
+        rm -f "$PIDFILE"
+    fi
+    # also clear anything left in the cgroup
+    CG=$(cg_path)
+    if [ -n "$CG" ] && [ -f "$CG/cgroup.procs" ]; then
+        for p in $(cat "$CG/cgroup.procs" 2>/dev/null); do
+            kill "$p" 2>/dev/null
+        done
+    fi
+    echo "OK"
+}
+
+status() {
+    echo "ROS_PREFIX  : $([ -d "$ROS_PREFIX" ] && echo present || echo absent)"
+    echo "ROS_USER    : $ROS_USER ($(have_ros_user && echo present || echo MISSING))"
+    echo "RMW         : rmw_fastrtps_cpp (default)"
+    CG=$(cg_path)
+    echo "CGROUP      : ${CG:-absent}"
+    if [ -n "$CG" ]; then
+        echo "  cpu.max   : $(cat "$CG/cpu.max" 2>/dev/null)"
+        echo "  memory.max: $(cat "$CG/memory.max" 2>/dev/null)"
+        echo "  pids.max  : $(cat "$CG/pids.max" 2>/dev/null)"
+        echo "  members   : $(wc -w < "$CG/cgroup.procs" 2>/dev/null)"
+    fi
+    echo "RUNNING     : $([ -f "$PIDFILE" ] && echo yes || echo no)"
+}
+
+limits() {
+    CG=$(cg_path)
+    [ -n "$CG" ] || { echo "no cgroup"; return 1; }
+    for f in cgroup.controllers cpu.max memory.max memory.current pids.max pids.current; do
+        [ -e "$CG/$f" ] && printf '  %-18s %s\n' "$f" "$(cat "$CG/$f" 2>/dev/null)"
+    done
+}
+
+selftest() {
+    # Prove: the plugin loads, a node is created, AND we are not root.
+    . "$SETUP"
+    echo "--- identity ---"
+    echo "  effective uid=$(id -u) gid=$(id -g)"
+    echo "--- rmw plugin ---"
+    "$ROS_PREFIX/bin/rmw_probe"
+    echo "--- rcl node ---"
+    "$ROS_PREFIX/bin/rcl_probe"
+}
+
+runprog() {
+    # Run a ROS command as the unprivileged user, inside the cgroup.
+    #
+    # AEOS-004 fix, take 3 (this one is based on measured behaviour, not
+    # reasoning about the shell).
+    #
+    # Measured facts inside the target image (BusyBox su):
+    #   su -c 'LD_LIBRARY_PATH=/x; export LD_LIBRARY_PATH; echo $LD_LIBRARY_PATH'
+    #       -> /x          (works)
+    #   su -c 'export LD_LIBRARY_PATH=/x; exec sh -c "echo \$LD_LIBRARY_PATH"'
+    #       -> (empty)     (the NESTED sh -c loses the environment)
+    #
+    # So the rule is: export the variables, then FIRST-LEVEL exec the command
+    # from the same shell `su` started. Never wrap the target in another
+    # `sh -c`, and never rely on `env VAR=...` word-splitting either.
+    #
+    # A command string containing shell operators (&&, |, redirection, quotes)
+    # still works because `su -c` already runs it through a shell; it is the
+    # *extra* nesting level that breaks.
+    prepare_dirs
+    CG=$(cg_path)
+    if [ -n "$CG" ] && [ -w "$CG/cgroup.procs" ]; then
+        echo $$ > "$CG/cgroup.procs" 2>/dev/null
+    fi
+
+    if [ $# -eq 1 ]; then
+        CMD="$1"
+    else
+        CMD="$*"
+    fi
+
+    # The command is appended verbatim as the final line of the script body,
+    # so `su -c` parses it exactly once.
+    #
+    # AEOS-005-ERRATA-001: this image's /bin/busybox is SUID root
+    # (-rwsr-xr-x) and /etc/busybox.conf is absent. When the unprivileged
+    # `ros` user runs /bin/sh, the kernel sets AT_SECURE and the dynamic
+    # linker then SCRUBS LD_LIBRARY_PATH from the environment. That is
+    # correct security behaviour, not a defect.
+    #
+    # Consequence: a command like `sh somescript.sh` starts a NEW shell
+    # process, which is scrubbed -- so anything that script launches cannot
+    # find librclcpp.so. Only the FIRST exec keeps the variable, because the
+    # linker has already resolved the dependencies of that binary.
+    #
+    # That is why the fix below ends with `exec $CMD` in the same shell: the
+    # environment applies to that one exec, and the command string the caller
+    # supplied is executed directly rather than through a fresh shell.
+    SCRIPT="HOME=/var/lib/ros
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+ROS_DISTRO=lyrical
+ROS_VERSION=2
+RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+LD_LIBRARY_PATH=$ROS_PREFIX/lib
+AMENT_PREFIX_PATH=$ROS_PREFIX
+ROS_LOG_DIR=/var/log/ros
+export HOME PATH ROS_DISTRO ROS_VERSION RMW_IMPLEMENTATION
+export LD_LIBRARY_PATH AMENT_PREFIX_PATH ROS_LOG_DIR
+exec $CMD"
+
+    exec su -s /bin/sh "$ROS_USER" -c "$SCRIPT"
+}
+
+# Run a SHELL SCRIPT as the ROS user with the ROS environment populated.
+#
+# AEOS-005-ERRATA-001 background (measured, not assumed):
+#   /bin/busybox is SUID root, so when the unprivileged `ros` account execs a
+#   busybox shell the kernel sets AT_SECURE and the dynamic linker strips
+#   LD_LIBRARY_PATH. Measured facts:
+#     su -c 'LD_LIBRARY_PATH=/lib exec <binary>'      -> works
+#     su -c 'export LD_LIBRARY_PATH=/lib; exec <sh script>' -> variable GONE
+#   The second case fails because `sh` is itself the SUID busybox, so the
+#   nested exec crosses the trust boundary again and the variable is scrubbed.
+#
+# Therefore a wrapper *script* cannot work either (it is reached through a
+# shell). The only reliable form is to place the environment on the single
+# exec that crosses the boundary -- i.e. pass it via `env` to the very first
+# process `su` starts, which is `env` itself (not a setuid binary).
+runscript() {
+    [ -f "$1" ] || { echo "ros-runtime: no such script: $1" >&2; return 1; }
+    local SCRIPT_PATH
+    SCRIPT_PATH=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+    prepare_dirs
+    CG=$(cg_path)
+    if [ -n "$CG" ] && [ -w "$CG/cgroup.procs" ]; then
+        echo $$ > "$CG/cgroup.procs" 2>/dev/null
+    fi
+    # /tmp/bb-nosuid is a non-setuid copy of busybox created at image build
+    # time; using it as the script interpreter avoids the AT_SECURE scrub.
+    exec su -s /bin/sh "$ROS_USER" -c \
+        "exec /usr/bin/env \
+            HOME=/var/lib/ros \
+            PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+            ROS_DISTRO=lyrical \
+            ROS_VERSION=2 \
+            RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+            AMENT_PREFIX_PATH=$ROS_PREFIX \
+            ROS_LOG_DIR=/var/log/ros \
+            LD_LIBRARY_PATH=$ROS_PREFIX/lib \
+            $ROS_PREFIX/busybox sh $SCRIPT_PATH"
+}
+
+case "$1" in
+    start)    start ;;
+    stop)     stop ;;
+    status)   status ;;
+    limits)   limits ;;
+    selftest) selftest ;;
+    run)      shift; runprog "$@" ;;
+    script)   shift; runscript "$@" ;;
+    *) echo "Usage: $0 {start|stop|status|limits|selftest|run <program>|script <file>}"; exit 1 ;;
+esac
+exit $?

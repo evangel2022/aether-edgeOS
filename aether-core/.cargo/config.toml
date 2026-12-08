@@ -1,0 +1,7 @@
+# Offline build configuration (part of the project).
+# All crates are vendored in `vendor/`; the build never touches the network.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

@@ -1,0 +1,11 @@
+[package]
+name = "aether-device"
+description = "Aether-EdgeOS device enumeration from sysfs/procfs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+aether-common = { workspace = true }
+libc = { workspace = true }

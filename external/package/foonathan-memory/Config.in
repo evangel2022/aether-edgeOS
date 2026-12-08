@@ -1,0 +1,14 @@
+config BR2_PACKAGE_FOONATHAN_MEMORY
+	bool "foonathan-memory"
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  STL-compatible allocator library providing custom allocators and
+	  memory pools.
+
+	  This is the eProsima fork (tag vendor-1.4.1), which is the exact
+	  source pinned by the ROS 2 package foonathan_memory_vendor.
+
+	  Required by Fast DDS: find_package(foonathan_memory REQUIRED)
+
+comment "foonathan-memory needs a toolchain w/ C++"
+	depends on !BR2_INSTALL_LIBSTDCPP

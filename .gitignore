@@ -1,0 +1,88 @@
+# ============================================================================
+# Aether-EdgeOS .gitignore
+# ============================================================================
+# Policy: track source, build configuration, documentation and release
+# material. Exclude credentials, build outputs, downloaded caches, and
+# anything large that can be regenerated.
+# ============================================================================
+
+# ---- CREDENTIALS: never commit, never even stage --------------------------
+.credentials/
+*.password
+*password*.txt
+!docs/**/*password*.md
+.netrc
+.git-credentials
+
+# ---- Build output ---------------------------------------------------------
+/output/
+/logs/
+!logs/.gitkeep
+/build/
+*.o
+*.a
+*.so
+*.so.*
+!docs/**/*.md
+
+# ---- Downloaded caches ----------------------------------------------------
+/.dl/
+/dl/
+**/dl/
+
+# ---- Rust build artifacts ------------------------------------------------
+aether-core/target/
+target/
+**/target/
+# vendor/ is a 242 MB offline dependency cache; reproducible from Cargo.lock
+aether-core/vendor/
+
+# ---- Release binaries: published as GitHub release assets, not in git -----
+# The release/ tree is tracked for its documents (LICENSE, NOTICE, manifests,
+# SBOM, notes) but NOT for the images or GPL source archives, which exceed
+# GitHub's per-file limit and are distributed as release assets.
+release/*/images/
+release/*/source/*.tar.bz2
+release/*/source/*.tar.xz
+release/*/source/*.tar.gz
+
+# ---- Work directories (evidence + scratch) -------------------------------
+# Evidence is large and contains build logs; it stays in the working tree but
+# is not part of the published source history.
+/work/
+/work/
+
+# ---- Historical artifacts -------------------------------------------------
+/backup/
+/output/
+
+# ---- Editor / OS noise ----------------------------------------------------
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Python / tooling -----------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- Temporary files ------------------------------------------------------
+*.tmp
+*.bak.tmp
+*.orig
+*.rej
+
+# ---- colcon / ROS build artefacts at repo root ---------------------------
+# These are 2.x-era build leftovers, not release content.
+/install/
+/log/
+/build/
+COLCON_IGNORE
+
+# ---- stray file accidentally created by an earlier shell redirect ---------
+/]

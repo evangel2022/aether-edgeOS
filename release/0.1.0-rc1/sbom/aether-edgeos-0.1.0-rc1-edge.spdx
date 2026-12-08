@@ -1,0 +1,75 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: Aether-EdgeOS-0.1.0-rc1-Edge
+DocumentNamespace: https://github.com/evangel2022/aether-edgeOS/spdx/0.1.0-rc1/Edge
+Creator: Tool: aether-edgeos-release-sbom/1.0
+Created: 2026-12-08T06:12:48Z
+DocumentComment: Generated from the actual Edge image.
+
+PackageName: Aether-EdgeOS
+SPDXID: SPDXRef-Package-AetherEdgeOS
+PackageVersion: 0.1.0-rc1
+PackageSupplier: Organization: Aether-EdgeOS Project
+PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
+FilesAnalyzed: false
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: Apache-2.0
+PackageCopyrightText: Copyright 2026 The Aether-EdgeOS Project
+PackageComment: Edition=Edge
+
+##### Third-party system components #####
+
+PackageName: glibc
+SPDXID: SPDXRef-Package-glibc
+PackageVersion: 2.42
+PackageDownloadLocation: https://www.gnu.org/software/libc/
+FilesAnalyzed: false
+PackageLicenseConcluded: LGPL-2.1-or-later
+PackageLicenseDeclared: LGPL-2.1-or-later
+PackageCopyrightText: NOASSERTION
+PackageComment: C library
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-glibc
+
+PackageName: libstdc++
+SPDXID: SPDXRef-Package-libstdc++
+PackageVersion: 14.3.0
+PackageDownloadLocation: https://gcc.gnu.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageLicenseDeclared: GPL-3.0-or-later WITH GCC-exception-3.1
+PackageCopyrightText: NOASSERTION
+PackageComment: C++ runtime
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-libstdc++
+
+PackageName: busybox
+SPDXID: SPDXRef-Package-busybox
+PackageVersion: 1.37.0
+PackageDownloadLocation: https://busybox.net/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: userland; full source in release/source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-busybox
+
+PackageName: linux
+SPDXID: SPDXRef-Package-linux
+PackageVersion: 6.18.66
+PackageDownloadLocation: https://kernel.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-2.0-only
+PackageLicenseDeclared: GPL-2.0-only
+PackageCopyrightText: NOASSERTION
+PackageComment: kernel; full source in release/source/
+Relationship: SPDXRef-Package-AetherEdgeOS CONTAINS SPDXRef-Package-linux
+
+##### Explicitly NOT shipped #####
+PackageName: cyclonedds
+SPDXID: SPDXRef-Package-cyclonedds
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageComment: NOT SHIPPED in this release. License remains TO_VERIFY.
