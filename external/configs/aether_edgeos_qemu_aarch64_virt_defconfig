@@ -102,32 +102,20 @@ BR2_PACKAGE_E2FSPROGS=y
 BR2_PACKAGE_E2FSPROGS_E2FSCK=y
 
 # ---------------------------------------------------------------------------
-# libyaml 0.2.5 -- YAML 1.1 parser (MIT)
-# Required by the ROS 2 stack: rcl_yaml_param_parser links libyaml.
-# Enabled under AEOS-003-C1-BATCH1 (see docs/aeos-003-c1/).
+# NOTE (AEOS-006): this is the EDGE edition. It carries NO ROS 2 runtime and
+# therefore no DDS transport stack.
+#
+# The libyaml / foonathan-memory / fastcdr / console_bridge / fastdds / asio
+# packages that used to be listed here were pulled in for the ROS 2 stack under
+# AEOS-003-C1/C2. Robotics needs them (librmw_fastrtps_cpp.so links
+# libfastdds.so.3.6 at run time); Edge linked nothing against them, yet they
+# shipped 11.1 MB of unused libraries in the Edge image -- and neither the Edge
+# SBOM nor the Edge NOTICE declared them. Removed here so the edition boundary
+# matches what the SBOM and documentation claim.
+#
+# Robotics keeps the full stack in:
+#   aether_edgeos_qemu_aarch64_virt_robotics_defconfig
 # ---------------------------------------------------------------------------
-BR2_PACKAGE_LIBYAML=y
-
-# ---------------------------------------------------------------------------
-# ROS 2 DDS transport stack (AEOS-003-C2-BATCH1)
-#
-# Goal: the minimum chain that lets rmw_fastrtps be built for AArch64.
-#
-# Pinned to the AEOS-003-C1 authoritative versions:
-#   Fast DDS 3.6.3  / Fast CDR 2.3.8 / foonathan-memory vendor-1.4.1
-#
-# Boost is deliberately NOT enabled. Fast DDS 3.6.3 does not link Boost; its
-# FindThirdpartyBoost.cmake only try-compiles the Boost headers bundled inside
-# thirdparty/ to decide whether to enable the optional SHM transport. See
-# docs/aeos-003-c2/C2-1-dependency-audit.md.
-#
-# asio is required (>= 1.13.0) and is header-only.
-# ---------------------------------------------------------------------------
-BR2_PACKAGE_ASIO=y
-BR2_PACKAGE_FOONATHAN_MEMORY=y
-BR2_PACKAGE_FASTCDR=y
-BR2_PACKAGE_CONSOLE_BRIDGE=y
-BR2_PACKAGE_FASTDDS=y
 
 # ---------------------------------------------------------------------------
 # Aether core (Rust): aetherd daemon + aether-tui

@@ -1,0 +1,72 @@
+================================================================================
+Aether-EdgeOS 0.1.0-rc1 -- WRITTEN OFFER OF SOURCE CODE
+================================================================================
+
+Issued: 2026-12-08
+
+This written offer is made under section 3 of the GNU General Public License
+version 2 to any recipient of the Aether-EdgeOS 0.1.0-rc1 binaries.
+
+1. WHAT THIS COVERS
+-------------------
+The Edge and Robotics images distributed alongside this file contain the
+following components covered by GPL-2.0:
+
+    BusyBox 1.37.0            GPL-2.0-only
+    Linux kernel 6.18.66      GPL-2.0-only
+
+They also contain glibc (LGPL-2.1-or-later) and libstdc++/libgcc
+(GPL-3.0-or-later with the GCC Runtime Library Exception 3.1).
+
+2. HOW THE SOURCE IS PROVIDED
+-----------------------------
+The complete corresponding source is distributed WITH this release, in the
+directory source/ of this same release package. You do not need to request it
+separately, and no network access is required.
+
+The directory contains:
+
+    source/busybox-1.37.0.tar.bz2     upstream archive, unmodified
+    source/linux-6.18.66.tar.xz       upstream archive, unmodified
+    source/patches/                   the exact patch series applied to BusyBox
+    source/patches/README-BUSYBOX-PATCHES.txt   how to apply them
+    source/busybox.config             the BusyBox configuration used
+    source/linux.config               the kernel configuration used
+    SOURCE-MANIFEST.txt               SHA256 of every item above
+
+The patches come from Buildroot 2026.02.3 and are redistributed unmodified.
+Applying them to the upstream BusyBox archive reproduces exactly the source
+tree that was compiled into these binaries; that equivalence was verified by
+rebuilding the tree and comparing files byte-for-byte (see
+docs/aeos-005/AEOS-005-BATCH2-gpl-source-verification.md).
+
+The Linux kernel is used unmodified: no patches are applied by this project.
+
+3. HOW TO REBUILD
+-----------------
+The full build configuration lives in the project repository:
+
+    external/configs/aether_edgeos_qemu_aarch64_virt_defconfig
+    external/configs/aether_edgeos_qemu_aarch64_virt_robotics_defconfig
+    external/board/aether-edgeos/linux.config
+    external/board/aether-edgeos/busybox.config
+    external/package/*                       BR2_EXTERNAL packages
+    scripts/build.sh                         the build entry point
+
+Buildroot version: 2026.02.3.
+See BUILD-MANIFEST.txt for the complete toolchain record.
+
+4. VALIDITY
+-----------
+This offer is valid for as long as this release is distributed, and in any case
+not less than three years from the date above.
+
+5. CONTACT
+----------
+Source code and build configuration:
+    https://github.com/evangel2022/aether-edgeOS
+
+If any part of the source proves unavailable, the distributor of this release
+will supply it on request.
+
+================================================================================
