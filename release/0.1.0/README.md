@@ -7,7 +7,7 @@
 | Editions | Edge (no ROS 2), Robotics (Edge + ROS 2 Lyrical) |
 | Target | AArch64 / QEMU `virt` |
 | Licence | Apache-2.0 |
-| Copyright | Lei Meng |
+| Copyright | Lei Meng — see below |
 
 > **Verification status:** This version has only been verified under QEMU ARM64
 > TCG software emulation. Physical ARM64 hardware acceptance has not been
@@ -77,6 +77,16 @@ Full instructions are in the repository: `INSTALL.md`, `BUILDING.md`,
 
 Project: Apache-2.0. GPL-2.0 components (BusyBox, Linux) ship with complete
 corresponding source in `source/`. See `SOURCE-OFFER.txt`.
+
+---
+
+## Licence
+
+Aether-EdgeOS is licensed under the **Apache License, Version 2.0** (`LICENSE`, unmodified text).
+
+Copyright © 2026 Lei Meng. All rights reserved.
+
+Third-party attribution is in `NOTICE`. GPL-2.0 source is provided per `SOURCE-OFFER.txt`.
 
 **Publication status:** this package is prepared but not published. Publication
 awaits owner authorisation and the replacement of the copyright placeholder.

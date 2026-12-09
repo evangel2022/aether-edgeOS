@@ -130,7 +130,7 @@ Git-history credential scan) was additionally run standalone for speed.
 |---|---|
 | Files | 115 |
 | `SHA256SUMS` verification | **115 OK / 0 failed** |
-| `SHA256SUMS` own SHA256 | `db9943fb9cb4975b22d925225c9dec6ee0a17e9fb63a105ad9365bdf72ea51ec` |
+| `SHA256SUMS` own SHA256 | `0739b7bd98b90fd87f80220797d88116d0969679d3d33a62a8e6069ed3e42fff` |
 | Images | byte-identical to frozen rc2 (`cmp`) |
 
 ### 5.3 Frozen boundary

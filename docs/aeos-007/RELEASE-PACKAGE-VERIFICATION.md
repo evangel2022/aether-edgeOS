@@ -16,7 +16,7 @@ Only documents and checksums changed. **No image was touched.**
 | Changed in `release/0.1.0/` | Why |
 |---|---|
 | `NOTICE` | copyright statement substituted |
-| `README.md` | copyright line |
+| `README.md` | copyright line, plus the full unified statement in a Licence section |
 | `RELEASE-NOTES.md` | copyright line and the stale "name pending" sentence |
 | `sbom/aether-edgeos-0.1.0-edge.spdx` | `PackageSupplier` / `PackageCopyrightText` |
 | `sbom/aether-edgeos-0.1.0-robotics.spdx` | same |
@@ -39,7 +39,7 @@ Only documents and checksums changed. **No image was touched.**
 | Files in `SHA256SUMS` | **115** |
 | Files on disk (excluding `SHA256SUMS`) | **115** |
 | Verification | **115 OK / 0 failed** |
-| `SHA256SUMS` own SHA256 | `db9943fb9cb4975b22d925225c9dec6ee0a17e9fb63a105ad9365bdf72ea51ec` |
+| `SHA256SUMS` own SHA256 | `0739b7bd98b90fd87f80220797d88116d0969679d3d33a62a8e6069ed3e42fff` |
 
 Previous value before this errata was
 `d4ce0e4f2eb0da92eb0bbbaf299e0b1d43c3f4fe9975e90231323bcd8c429409` — it changed
