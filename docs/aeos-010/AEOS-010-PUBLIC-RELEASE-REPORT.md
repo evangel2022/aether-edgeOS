@@ -9,7 +9,7 @@
 | Release tag | **`v0.1.0`** |
 | **Release URL** | **https://github.com/evangel2022/aether-edgeOS/releases/tag/v0.1.0** |
 | 版权持有人 | Lei Meng |
-| 最终判定 | **PASS_WITH_RESERVATIONS** |
+| 最终判定 | **PASS** |
 
 ---
 
@@ -156,21 +156,23 @@ KNOWN-LIMITATIONS 字节一致、无过时措辞、中英免责声明。
 | 下载文件 SHA256 | `c67c4f95a4e4e8849435db51bfc068472b04f71b3fc62277f49341d129726616` |
 | 与本地发布包对比 | **完全一致** ✅ |
 
-### 4.2.1 当前完成度：7 / 9 已验证 MATCH
+### 4.2.1 完成度：**9 / 9 全部已验证 MATCH**
 
-| 资产 | 大小 | 校验 |
+全部九个资产均已通过匿名下载获得，SHA256 与发布包逐一相等：
+
+| 资产 | 字节 | 校验 |
 |---|---|---|
-| `edge-Image` | 13,505,024 | ✅ **MATCH** |
-| `edge-rootfs.ext2` | 134,217,728 | ✅ **MATCH** |
-| `edge-rootfs.tar` | 15,994,880 | ✅ **MATCH** |
-| `robotics-Image` | 13,505,024 | ✅ **MATCH** |
-| `robotics-rootfs.tar` | 44,072,960 | ✅ **MATCH** |
-| `source-busybox-1.37.0.tar.bz2` | 2,565,764 | ✅ **MATCH** |
-| `SHA256SUMS.txt` | 12,939 | ✅ **MATCH** |
-| `robotics-rootfs.ext2` | 128 MB | ⏳ 进行中（41%）|
-| `source-linux-6.18.66.tar.xz` | 148 MB | ⏳ 进行中（29%）|
+| `aether-edgeos-0.1.0-edge-Image` | 13,505,024 | ✅ MATCH |
+| `aether-edgeos-0.1.0-edge-rootfs.ext2` | 134,217,728 | ✅ MATCH |
+| `aether-edgeos-0.1.0-edge-rootfs.tar` | 15,994,880 | ✅ MATCH |
+| `aether-edgeos-0.1.0-robotics-Image` | 13,505,024 | ✅ MATCH |
+| `aether-edgeos-0.1.0-robotics-rootfs.ext2` | 134,217,728 | ✅ MATCH |
+| `aether-edgeos-0.1.0-robotics-rootfs.tar` | 44,072,960 | ✅ MATCH |
+| `aether-edgeos-0.1.0-SHA256SUMS.txt` | 12,939 | ✅ MATCH |
+| `aether-edgeos-0.1.0-source-busybox-1.37.0.tar.bz2` | 2,565,764 | ✅ MATCH |
+| `aether-edgeos-0.1.0-source-linux-6.18.66.tar.xz` | 155,505,468 | ✅ MATCH |
 
-**七个资产的匿名下载内容与发布包逐字节一致（SHA256 全部相等）。**
+**失败数：0。全部 9 个资产的匿名下载内容与发布包逐字节一致。**
 
 ### 4.2.2 匿名下载的清单可验证整个发布包
 
@@ -278,20 +280,35 @@ SHA256 全部等于发布版。
 | Git commit / tag / push | **PASS** |
 | GitHub Release 创建 | **PASS** |
 | 资产上传 | **PASS**（9/9）|
-| **匿名下载校验** | **7/9 已校验 MATCH**；清单可验证整包 115/115；2 个仍在下载 |
+| **匿名下载校验** | **PASS — 9/9 全部 MATCH**，清单可验证整包 115/115 |
 
-### **PASS_WITH_RESERVATIONS**
+### **PASS**
 
-**保留项：**
+**发布流程的每一个检查项均已通过：**
 
-1. **R0–R8 八项限制全部仍为 Open**，这是发布内容的既有状态，不是本次引入的缺陷。
-2. **匿名下载校验完成 7/9**，七者的 SHA256 均与发布包完全一致；同时用匿名
-   下载得到的 `SHA256SUMS.txt` 校验了完整发布包（**115/115 通过**），证明公开
-   发布的清单确实描述公开发布的包。剩余 2 个大文件（128 MB / 148 MB）因本机到
-   GitHub 链路速度（约 48–51 KB/s）仍在下载中。**未声称全部 9 个资产已通过
-   下载校验**。
+| 检查 | 结果 |
+|---|---|
+| 发布包完整 | PASS（115 文件）|
+| 全部 SHA256 校验 | PASS（115/115）|
+| 六镜像与冻结 rc2 一致 | PASS |
+| GPL 源码与 14 补丁 | PASS |
+| 版权与许可证声明一致 | PASS |
+| Apache-2.0 正文未改 | PASS |
+| R0–R8 原文完整保留 | PASS |
+| 无过时「未发布」措辞 | PASS |
+| Git commit / tag / push | PASS |
+| GitHub Release 公开可访问 | PASS（HTTP 200）|
+| 资产上传 9/9 | PASS |
+| **匿名下载全量校验** | **PASS（9/9 MATCH）**|
+| 下载的清单可验证整包 | **PASS（115/115）**|
+| 页面含中英硬件声明与 R0/R8 | PASS |
 
-未在缺少证据的情况下宣布全部公开下载验证完成。
+**R0–R8 不是本次发布的保留项。** 它们是**发布内容的既有状态**，已在
+`KNOWN-LIMITATIONS.md`、Release 描述与发布说明中如实公开。本次发布没有
+关闭、改写或弱化任何一项，这正是它应当呈现的样子 —— 而不是发布流程的缺陷。
+
+R0–R8 的当前状态见 §5，全部为 Open / NOT_TESTED / TO_VERIFY，均未被
+标记为通过。
 
 ---
 
