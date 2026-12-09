@@ -1,9 +1,11 @@
+![Aether-EdgeOS 主视觉 —— ARM64 边缘操作系统](docs/images/aether-edgeos-banner.png)
+
 # Aether-EdgeOS
 
 > 面向边缘计算与机器人场景的 AArch64 操作系统
 > 小体积、响应快、模块化
 
-**版本：** `0.1.0`（候选版 rc2 已冻结，公开发布待授权）
+**版本：** `0.1.0` —— 已发布（tag `v0.1.0`）
 **许可证：** Apache-2.0
 **版权：** Lei Meng
 
@@ -47,6 +49,16 @@ glibc 2.42、ncurses、e2fsprogs、util-linux、Linux 6.18.66。
 
 ROS 节点以非特权账户（`ros`，uid 1000）运行，并被限制在 cgroup v2 子树内，
 受 CPU、内存和进程数上限约束。
+
+---
+
+## 系统架构
+
+两个版本共享同一套基础：镜像内**没有引导加载器**（由 QEMU 直接加载内核）、Linux 6.18.66、相同的根文件系统库，以及相同的 Aether Core。Robotics 版在此基础上增加 ROS 2 技术栈与受资源限制的 cgroup。
+
+![Aether-EdgeOS 系统架构图：引导、内核、根文件系统、系统服务与应用，Edge 与 Robotics 两个版本并排展示](docs/images/aether-edgeos-architecture.png)
+
+图中未包含的组件已明确标注。`NOT INCLUDED` 表示**当前镜像中不存在**，而非「计划中」。
 
 ---
 
@@ -98,6 +110,16 @@ Robotics 版请把路径换成 `images/robotics/Image` 与
 **启动前请先复制 rootfs**，以保留原始镜像 —— QEMU 会写入磁盘。
 
 完整说明见 [INSTALL.md](INSTALL.md)。
+
+---
+
+## QEMU（TCG）运行验证
+
+下图为已发布的 0.1.0 Edge 镜像在 QEMU ARM64 TCG 下**真实启动**的串口控制台截图。它是实拍记录而非示意图：每一行都是客户机实际输出的内容。
+
+![Aether-EdgeOS 0.1.0 Edge 镜像在 QEMU ARM64 TCG 下的启动截图：init 服务启动、aetherd 运行、内核版本 6.18.66，且 Edge 版按预期不存在 /opt/ros](docs/images/aether-edgeos-qemu-boot.png)
+
+QEMU ARM64 TCG —— 软件模拟。未使用任何实体 ARM64 硬件。
 
 ---
 

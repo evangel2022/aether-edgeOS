@@ -1,9 +1,11 @@
+![Aether-EdgeOS banner — ARM64 edge operating system](docs/images/aether-edgeos-banner.png)
+
 # Aether-EdgeOS
 
 > An AArch64 operating system for edge computing and robotics.
 > Small, fast to respond, and modular by design.
 
-**Version:** `0.1.0` (Release Candidate 2 frozen; publication pending)
+**Version:** `0.1.0` — published (tag `v0.1.0`)
 **Licence:** Apache-2.0
 **Copyright:** Lei Meng
 
@@ -14,8 +16,8 @@
 ## ⚠️ Verification status — read this first
 
 > **This version has only been verified under QEMU ARM64 TCG software
-> emulation. Physical ARM64 hardware acceptance has NOT been completed. It does
-> not represent that real SoC networking, storage, interrupt handling or
+> emulation. Physical ARM64 hardware acceptance has not been completed, and it
+> does not represent that real SoC networking, storage, interrupt handling or
 > hardware compatibility has been verified.**
 
 Every test result referenced in these documents comes from a QEMU `virt` machine
@@ -54,6 +56,16 @@ enforced resource limits.
 
 ROS nodes run as an unprivileged account (`ros`, uid 1000), inside a cgroup v2
 subtree with CPU, memory and process-count limits.
+
+---
+
+## System architecture
+
+Both editions share one base: no bootloader in the image (QEMU loads the kernel directly), Linux 6.18.66, the same root filesystem libraries, and the same Aether Core. Robotics adds the ROS 2 stack and a resource-limited cgroup.
+
+![Aether-EdgeOS system architecture: boot, kernel, root filesystem, system services and applications, shown side by side for the Edge and Robotics editions](docs/images/aether-edgeos-architecture.png)
+
+Components that are **not** included are labelled as such in the diagram. `NOT INCLUDED` does not mean planned — it means absent from the shipped images.
 
 ---
 
@@ -111,6 +123,16 @@ the ROS 2 stack).
 writes to the disk.
 
 Full instructions: [INSTALL.md](INSTALL.md).
+
+---
+
+## Verified under QEMU (TCG)
+
+The screenshot below is the **verbatim serial console** of a real boot of the published 0.1.0 Edge image under QEMU ARM64 TCG. It is a capture, not an illustration: every line is output the guest actually printed.
+
+![QEMU ARM64 TCG boot of the Aether-EdgeOS 0.1.0 Edge image: init services start, aetherd runs, Linux 6.18.66 is reported, and /opt/ros is absent as expected for the Edge edition](docs/images/aether-edgeos-qemu-boot.png)
+
+QEMU ARM64 TCG — Software Emulation. No physical ARM64 hardware was used.
 
 ---
 
