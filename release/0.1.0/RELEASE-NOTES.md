@@ -179,8 +179,9 @@ Third-party attribution is in `NOTICE`. Each component's licence text ships
 inside every image under `/usr/share/licenses/aether-edgeos/` and is mirrored per
 edition in `licenses/`.
 
-**Copyright holder:** individual; name pending owner confirmation.
-`Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]`
+**Copyright holder:** Lei Meng (individual).
+
+Copyright © 2026 Lei Meng. All rights reserved.
 
 ---
 

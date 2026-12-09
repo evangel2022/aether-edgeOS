@@ -172,7 +172,7 @@ third-party rights holder.
 | GPL-2.0 §3 source obligation | **PASS** |
 | LGPL relinking possible | **PASS** |
 | No unverified licence recorded as PASS | **PASS** — Cyclone DDS marked not-shipped |
-| **Copyright holder named** | **BLOCKED** — placeholder pending owner confirmation |
+| **Copyright holder named** | **PASS** — Lei Meng, confirmed (AEOS-007-ERRATA-001) |
 
 **Overall licence compliance: PASS.** The one blocked item is the copyright
 holder name, which is tracked in

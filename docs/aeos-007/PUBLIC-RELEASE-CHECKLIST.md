@@ -16,7 +16,7 @@ Version `0.1.0` · Batch AEOS-007 · Date 2026-12-08
 | A4 | Third-party licences and attribution checked | ⚠️→✅ | 5 components were unnamed; NOTICE now names all 14 |
 | A5 | All files needing the holder name listed | ✅ | 11 files enumerated in COPYRIGHT-ATTRIBUTION-REPORT.md |
 | A6 | Copyright verification report produced | ✅ | `COPYRIGHT-ATTRIBUTION-REPORT.md` |
-| A7 | **Copyright holder name supplied** | ⛔ **BLOCKED** | placeholder pending owner confirmation |
+| A7 | **Copyright holder name supplied** | ✅ **Lei Meng** (AEOS-007-ERRATA-001) |
 | A8 | Apache-2.0 legal text unmodified | ✅ | appendix template untouched |
 | A9 | No name inferred from accounts/e-mail/handles | ✅ | explicitly avoided |
 

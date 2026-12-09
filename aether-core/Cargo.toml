@@ -23,7 +23,7 @@ license = "Apache-2.0"
 # AEOS-007: the copyright holder is an individual whose name is not yet
 # confirmed. Do not infer it from account names or e-mail addresses.
 # See docs/aeos-007/COPYRIGHT-ATTRIBUTION-REPORT.md.
-authors = ["[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]"]
+authors = ["Lei Meng"]
 # AEOS-007: aether.invalid is an RFC 2606 reserved TLD and was a placeholder.
 # Point at the real, currently Private repository.
 repository = "https://github.com/evangel2022/aether-edgeOS"

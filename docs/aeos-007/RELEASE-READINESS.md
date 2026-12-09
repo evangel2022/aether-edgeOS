@@ -131,8 +131,8 @@ That is the complete list. Everything else is closed.
 
 | File | What to replace |
 |---|---|
-| `NOTICE` | `Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]` |
-| `aether-core/Cargo.toml` | `authors = ["[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]"]` |
+| `NOTICE` | `Copyright © 2026 Lei Meng. All rights reserved.` |
+| `aether-core/Cargo.toml` | `authors = ["Lei Meng"]` |
 | `release/0.1.0/NOTICE` | same as NOTICE |
 | `release/0.1.0/sbom/aether-edgeos-0.1.0-edge.spdx` | `PackageSupplier: Person:` + `PackageCopyrightText` |
 | `release/0.1.0/sbom/aether-edgeos-0.1.0-robotics.spdx` | same |
@@ -207,16 +207,28 @@ gate check C11 asserts this.
 | Licence compliance | **PASS** (after fixing the Cargo licence contradiction and NOTICE coverage) |
 | Security scan | **PASS** |
 | Version freeze | **PASS** (rc1 and rc2 both intact) |
-| **Copyright attribution** | **BLOCKED** — placeholder pending owner confirmation |
+| **Copyright attribution** | **PASS** — holder confirmed as Lei Meng (AEOS-007-ERRATA-001) |
 | Git delivery | **PASS** |
 
 ### **PRIVATE RELEASE PREPARATION: COMPLETE**
-### **PUBLIC RELEASE: BLOCKED** — pending the copyright holder's name
+### **PUBLIC RELEASE PREPARATION: COMPLETE** (closed by AEOS-007-ERRATA-001)
+### **PUBLIC RELEASE: NOT YET AUTHORISED**
 
-The project may not be published while `[COPYRIGHT HOLDER NAME — PENDING USER
-CONFIRMATION]` stands in NOTICE and the SBOMs. Per the owner's instruction, the
-placeholder must not become final public content, and the name must not be
-inferred from account names, e-mail addresses, or repository handles.
+> **Updated by AEOS-007-ERRATA-001 (2026-12-09).** The copyright holder has
+> been confirmed by the project owner as an individual: **Lei Meng**. The
+> placeholder described in this section has been replaced everywhere, and the
+> unified statement is now used:
+>
+>     Copyright © 2026 Lei Meng. All rights reserved.
+>
+> This section is kept as the record of what the state was *before* that
+> confirmation. The current determination is in
+> `docs/aeos-007/COPYRIGHT-FINAL-VERIFICATION.md` and
+> `docs/aeos-007/FINAL-GO-NO-GO.md`.
+
+At the time this document was written the project could not be published, because
+a placeholder stood in NOTICE and the SBOMs. **That condition no longer
+applies.** Publication still requires explicit authorisation from the owner.
 
 ---
 

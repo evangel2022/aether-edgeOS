@@ -11,12 +11,12 @@ DocumentComment: This image contains NO ROS 2 runtime and NO DDS libraries.
 PackageName: Aether-EdgeOS
 SPDXID: SPDXRef-Package-AetherEdgeOS
 PackageVersion: 0.1.0
-PackageSupplier: Person: [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageSupplier: Person: Lei Meng
 PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
 FilesAnalyzed: false
 PackageLicenseConcluded: Apache-2.0
 PackageLicenseDeclared: Apache-2.0
-PackageCopyrightText: Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageCopyrightText: Copyright © 2026 Lei Meng. All rights reserved.
 PackageComment: Edition=Edge
 
 ##### System components present in this image #####

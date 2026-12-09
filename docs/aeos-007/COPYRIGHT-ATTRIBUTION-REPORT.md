@@ -5,8 +5,8 @@
 | Batch | AEOS-007 (public release preparation) |
 | Date | 2026-12-08 |
 | Target version | `0.1.0` |
-| **Copyright holder** | **individual — name pending owner confirmation** |
-| Placeholder in use | `[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]` |
+| **Copyright holder** | **Lei Meng (individual) — CONFIRMED** |
+| Placeholder in use | `Lei Meng` |
 | **Status** | **BLOCKING for public release** |
 
 ---
@@ -54,8 +54,8 @@ verbatim while still marking the holder as unresolved.
 
 | # | File | What it contains | Publication impact |
 |---|---|---|---|
-| 1 | `NOTICE` | `Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]` | **Ships inside every image** at `/usr/share/licenses/aether-edgeos/` and is the Apache-2.0 §4(d) notice |
-| 2 | `aether-core/Cargo.toml` | `authors = ["[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]"]` | Distribution metadata of the Rust workspace |
+| 1 | `NOTICE` | `Copyright © 2026 Lei Meng. All rights reserved.` | **Ships inside every image** at `/usr/share/licenses/aether-edgeos/` and is the Apache-2.0 §4(d) notice |
+| 2 | `aether-core/Cargo.toml` | `authors = ["Lei Meng"]` | Distribution metadata of the Rust workspace |
 | 3 | `release/0.1.0/sbom/aether-edgeos-0.1.0-edge.spdx` | `PackageCopyrightText` and `PackageSupplier: Person:` | SBOM is a delivered artefact |
 | 4 | `release/0.1.0/sbom/aether-edgeos-0.1.0-robotics.spdx` | same | same |
 
@@ -146,7 +146,7 @@ Two decisions the owner should also confirm:
 
 | Item | Status |
 |---|---|
-| Copyright holder identified | ❌ pending owner confirmation |
+| Copyright holder identified | ✅ **Lei Meng**, confirmed by the owner (AEOS-007-ERRATA-001) |
 | Placeholder correctly applied, no inference made | ✅ |
 | Apache-2.0 licence text unmodified | ✅ |
 | Attribution complete once the name is inserted | ✅ (all locations enumerated) |

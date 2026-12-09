@@ -1,5 +1,5 @@
 Aether-EdgeOS
-Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+Copyright © 2026 Lei Meng. All rights reserved.
 
 --------------------------------------------------------------------------------
 NOTE ON THIS FILE
@@ -29,7 +29,7 @@ Aether-EdgeOS ships in two editions with different contents.
 EDGE EDITION contains:
 
   Aether Core (aetherd, aether-tui)
-      Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+      Copyright © 2026 Lei Meng. All rights reserved.
       Apache License 2.0
 
   BusyBox 1.37.0

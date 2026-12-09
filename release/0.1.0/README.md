@@ -7,7 +7,7 @@
 | Editions | Edge (no ROS 2), Robotics (Edge + ROS 2 Lyrical) |
 | Target | AArch64 / QEMU `virt` |
 | Licence | Apache-2.0 |
-| Copyright | [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION] |
+| Copyright | Lei Meng |
 
 > **Verification status:** This version has only been verified under QEMU ARM64
 > TCG software emulation. Physical ARM64 hardware acceptance has not been

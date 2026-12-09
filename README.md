@@ -5,7 +5,7 @@
 
 **Version:** `0.1.0` (Release Candidate 2 frozen; publication pending)
 **Licence:** Apache-2.0
-**Copyright:** [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+**Copyright:** Lei Meng
 
 [中文说明](README.zh-CN.md)
 
@@ -181,7 +181,7 @@ inside each image under `/usr/share/licenses/aether-edgeos/` and are mirrored in
 the release package.
 
 **Copyright holder:** an individual, name pending confirmation.
-`Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]`
+`Copyright © 2026 Lei Meng. All rights reserved.`
 
 ---
 

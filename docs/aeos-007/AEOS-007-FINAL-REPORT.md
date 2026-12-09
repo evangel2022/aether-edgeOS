@@ -100,8 +100,8 @@ rebuilt in this batch.
 
 | File | Field |
 |---|---|
-| `NOTICE` | `Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]` |
-| `aether-core/Cargo.toml` | `authors = ["[COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]"]` |
+| `NOTICE` | `Copyright © 2026 Lei Meng. All rights reserved.` |
+| `aether-core/Cargo.toml` | `authors = ["Lei Meng"]` |
 | `release/0.1.0/NOTICE` | as NOTICE |
 | `release/0.1.0/sbom/aether-edgeos-0.1.0-edge.spdx` | `PackageSupplier` + `PackageCopyrightText` |
 | `release/0.1.0/sbom/aether-edgeos-0.1.0-robotics.spdx` | same |

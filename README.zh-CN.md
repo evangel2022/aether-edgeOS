@@ -5,7 +5,7 @@
 
 **版本：** `0.1.0`（候选版 rc2 已冻结，公开发布待授权）
 **许可证：** Apache-2.0
-**版权：** [版权持有人姓名 — 等待用户确认]
+**版权：** Lei Meng
 
 [English](README.md)
 
@@ -161,8 +161,8 @@ Aether-EdgeOS 以 **Apache License 2.0** 授权。未修改的许可证全文见
 第三方归属声明见 [NOTICE](NOTICE)。每个组件的许可证文本随镜像提供于
 `/usr/share/licenses/aether-edgeos/`，并在发布包中同步镜像一份。
 
-**版权持有人：** 个人，姓名待确认。
-`Copyright 2026 [版权持有人姓名 — 等待用户确认]`
+**版权持有人：** 个人（Lei Meng）。
+`Copyright © 2026 Lei Meng. All rights reserved.`
 
 ---
 

@@ -10,12 +10,12 @@ DocumentComment: Generated from the actual Robotics image.
 PackageName: Aether-EdgeOS
 SPDXID: SPDXRef-Package-AetherEdgeOS
 PackageVersion: 0.1.0
-PackageSupplier: Person: [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageSupplier: Person: Lei Meng
 PackageDownloadLocation: https://github.com/evangel2022/aether-edgeOS
 FilesAnalyzed: false
 PackageLicenseConcluded: Apache-2.0
 PackageLicenseDeclared: Apache-2.0
-PackageCopyrightText: Copyright 2026 [COPYRIGHT HOLDER NAME — PENDING USER CONFIRMATION]
+PackageCopyrightText: Copyright © 2026 Lei Meng. All rights reserved.
 PackageComment: Edition=Robotics
 
 ##### ROS 2 packages present in the image #####
