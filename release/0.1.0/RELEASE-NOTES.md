@@ -203,7 +203,35 @@ Checksums and rebuild instructions: `SOURCE-MANIFEST.txt`, `SOURCE-OFFER.txt`.
 
 ## 11. Publication status
 
-This package is **prepared but not published**. Publication is pending explicit
-authorisation from the project owner, and the copyright placeholder in `LICENSE`
-header material, `NOTICE` and the SBOMs must be replaced with the confirmed name
-first.
+**Published.** This is the formal `0.1.0` release.
+
+| Item | Value |
+|---|---|
+| Release tag | `v0.1.0` |
+| Distribution | GitHub Release of the Aether-EdgeOS repository |
+| Copyright holder | Lei Meng |
+| Copyright statement | Copyright © 2026 Lei Meng. All rights reserved. |
+| Assets | the six images, the GPL source archives and patches, `SHA256SUMS` |
+
+Download and verify before use:
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+Every line must report `OK`. Do not boot an image that fails verification.
+
+---
+
+## 12. Hardware verification status (mandatory statement)
+
+**本版本仅完成 QEMU ARM64 TCG 软件模拟验证，尚未完成实体 ARM64 硬件验收，不代表真实
+SoC 的网络、存储、中断及硬件兼容性已经验证。**
+
+This version has only been verified under QEMU ARM64 TCG software emulation.
+Physical ARM64 hardware acceptance has not been completed, and it does not
+represent that real SoC networking, storage, interrupt handling or hardware
+compatibility has been verified.
+
+The eight known limitations (R0-R8) remain open and are listed in
+`KNOWN-LIMITATIONS.md`. None has been closed by this release.

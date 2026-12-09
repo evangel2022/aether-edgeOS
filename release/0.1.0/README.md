@@ -88,5 +88,16 @@ Copyright © 2026 Lei Meng. All rights reserved.
 
 Third-party attribution is in `NOTICE`. GPL-2.0 source is provided per `SOURCE-OFFER.txt`.
 
-**Publication status:** this package is prepared but not published. Publication
-awaits owner authorisation and the replacement of the copyright placeholder.
+**Publication status:** published. This package is the formal `0.1.0` release,
+distributed through the project's GitHub Release, tagged `v0.1.0`.
+
+---
+
+## Verification status
+
+This version has only been verified under QEMU ARM64 TCG software emulation.
+Physical ARM64 hardware acceptance has not been completed, and it does not
+represent that real SoC networking, storage, interrupt handling or hardware
+compatibility has been verified.
+
+See `KNOWN-LIMITATIONS.md` for the complete list of open limitations (R0-R8).
