@@ -59,6 +59,16 @@ subtree with CPU, memory and process-count limits.
 
 ---
 
+### 📬 Contact the Author
+
+**Author:** Lei Meng
+
+**Email:** [evangel2022@163.com](mailto:evangel2022@163.com)
+
+For project collaboration, technical discussions, bug reports, and other inquiries, please feel free to contact me by email.
+
+---
+
 ## System architecture
 
 Both editions share one base: no bootloader in the image (QEMU loads the kernel directly), Linux 6.18.66, the same root filesystem libraries, and the same Aether Core. Robotics adds the ROS 2 stack and a resource-limited cgroup.
